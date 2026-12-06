@@ -51,7 +51,8 @@ The marketplace logic is written in Gno and deployed on Onyx testnet. The fronte
 - Deployment height: `1665837`, tx `W3tOC4iEYmq1m1nfvtPActEeqquWF0hgdYkH0rymZ4g=`
 - Real purchase tx: `v4RVxEi2J6fhlPRIaZuIJwZ0orANoHYDZ4xfl9sgzaQ=`
 - 52 English lobster NFTs minted on-chain; `TotalSupply()` returns `58` (6 initial + 52 new).
-- `TradeCount()` returns `1`, `OwnerOf("7")` and `OwnerOf("58")` both return the collection address.
+- 51 NFTs are actively listed at 1.5 GNOT each and can be bought directly from the marketplace (`python scripts/list_all.py 1500000`).
+- `TradeCount()` returns `3` after three real on-chain test trades; ID 7 and ID 9 were sold to test buyers and show as "Not listed".
 
 ### Roadmap
 

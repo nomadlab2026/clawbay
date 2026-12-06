@@ -1,6 +1,6 @@
 [
   {
-    "id": "1",
+    "id": "7",
     "code": "Gemini_Generated_Image_efqjfkefqjfkefqj",
     "name": "Coral Sentinel",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Guard.",
@@ -10,11 +10,11 @@
     "rarity": "Epic",
     "attributes": "Role:Guard;Power:9;Luck:4",
     "role": "Guard",
-    "price": 1500000,
+    "price": 0,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "2",
+    "id": "8",
     "code": "Gemini_Generated_Image_hn1qtthn1qtthn1q",
     "name": "Abyss Diver",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Explorer.",
@@ -24,11 +24,11 @@
     "rarity": "Rare",
     "attributes": "Role:Explorer;Power:3;Luck:6",
     "role": "Explorer",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "3",
+    "id": "9",
     "code": "L1-1 (2)",
     "name": "Pearl Keeper",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Keeper.",
@@ -38,11 +38,11 @@
     "rarity": "Epic",
     "attributes": "Role:Keeper;Power:9;Luck:6",
     "role": "Keeper",
-    "price": 1500000,
+    "price": 0,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "4",
+    "id": "10",
     "code": "L1-1",
     "name": "Reef Guardian",
     "description": "A common lobster collectible from the Lobster Empire. Role: Guardian.",
@@ -52,11 +52,11 @@
     "rarity": "Common",
     "attributes": "Role:Guardian;Power:10;Luck:8",
     "role": "Guardian",
-    "price": 300000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "5",
+    "id": "11",
     "code": "L1",
     "name": "Ember Claw",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Warrior.",
@@ -70,7 +70,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "6",
+    "id": "12",
     "code": "L171",
     "name": "Tidal Knight",
     "description": "A legendary lobster collectible from the Lobster Empire. Role: Knight.",
@@ -80,11 +80,11 @@
     "rarity": "Legendary",
     "attributes": "Role:Knight;Power:10;Luck:9",
     "role": "Knight",
-    "price": 2600000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "7",
+    "id": "13",
     "code": "L172",
     "name": "Bubble Mage",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Mage.",
@@ -98,7 +98,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "8",
+    "id": "14",
     "code": "L173",
     "name": "Shell Courier",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Courier.",
@@ -108,11 +108,11 @@
     "rarity": "Rare",
     "attributes": "Role:Courier;Power:3;Luck:5",
     "role": "Courier",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "9",
+    "id": "15",
     "code": "L174",
     "name": "Crown of Coral",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Royalty.",
@@ -126,7 +126,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "10",
+    "id": "16",
     "code": "L175",
     "name": "Pearl Warden",
     "description": "A common lobster collectible from the Lobster Empire. Role: Warden.",
@@ -136,11 +136,11 @@
     "rarity": "Common",
     "attributes": "Role:Warden;Power:5;Luck:3",
     "role": "Warden",
-    "price": 300000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "11",
+    "id": "17",
     "code": "L176-1",
     "name": "Deep Architect",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Builder.",
@@ -154,7 +154,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "12",
+    "id": "18",
     "code": "L176",
     "name": "Lava Monarch",
     "description": "A legendary lobster collectible from the Lobster Empire. Role: Monarch.",
@@ -164,11 +164,11 @@
     "rarity": "Legendary",
     "attributes": "Role:Monarch;Power:8;Luck:7",
     "role": "Monarch",
-    "price": 2600000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "13",
+    "id": "19",
     "code": "L177",
     "name": "Candy Alchemist",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Alchemist.",
@@ -182,7 +182,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "14",
+    "id": "20",
     "code": "L178",
     "name": "Boxing Champion",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Fighter.",
@@ -192,11 +192,11 @@
     "rarity": "Rare",
     "attributes": "Role:Fighter;Power:10;Luck:7",
     "role": "Fighter",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "15",
+    "id": "21",
     "code": "L179",
     "name": "Hat Explorer",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Explorer.",
@@ -210,7 +210,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "16",
+    "id": "22",
     "code": "L180",
     "name": "Mecha Lobster",
     "description": "A common lobster collectible from the Lobster Empire. Role: Machine.",
@@ -220,11 +220,11 @@
     "rarity": "Common",
     "attributes": "Role:Machine;Power:4;Luck:7",
     "role": "Machine",
-    "price": 300000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "17",
+    "id": "23",
     "code": "L181",
     "name": "Space Voyager",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Astronaut.",
@@ -238,7 +238,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "18",
+    "id": "24",
     "code": "L182",
     "name": "Coral Florist",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Florist.",
@@ -248,11 +248,11 @@
     "rarity": "Rare",
     "attributes": "Role:Florist;Power:10;Luck:9",
     "role": "Florist",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "19",
+    "id": "25",
     "code": "L183",
     "name": "Little Pirate",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Pirate.",
@@ -266,7 +266,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "20",
+    "id": "26",
     "code": "L184",
     "name": "Coffee Master",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Barista.",
@@ -276,11 +276,11 @@
     "rarity": "Rare",
     "attributes": "Role:Barista;Power:3;Luck:8",
     "role": "Barista",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "21",
+    "id": "27",
     "code": "L185",
     "name": "Lunar Librarian",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Scholar.",
@@ -294,7 +294,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "22",
+    "id": "28",
     "code": "L186",
     "name": "Reef Surfer",
     "description": "A common lobster collectible from the Lobster Empire. Role: Surfer.",
@@ -304,11 +304,11 @@
     "rarity": "Common",
     "attributes": "Role:Surfer;Power:5;Luck:6",
     "role": "Surfer",
-    "price": 300000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "23",
+    "id": "29",
     "code": "L187",
     "name": "Party King",
     "description": "A legendary lobster collectible from the Lobster Empire. Role: Host.",
@@ -318,11 +318,11 @@
     "rarity": "Legendary",
     "attributes": "Role:Host;Power:5;Luck:9",
     "role": "Host",
-    "price": 2600000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "24",
+    "id": "30",
     "code": "L188",
     "name": "Miner Captain",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Miner.",
@@ -332,11 +332,11 @@
     "rarity": "Rare",
     "attributes": "Role:Miner;Power:10;Luck:10",
     "role": "Miner",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "25",
+    "id": "31",
     "code": "L189",
     "name": "Kung Fu Master",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Fighter.",
@@ -350,7 +350,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "26",
+    "id": "32",
     "code": "L190-1",
     "name": "Royal Guard",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Guard.",
@@ -360,11 +360,11 @@
     "rarity": "Rare",
     "attributes": "Role:Guard;Power:6;Luck:3",
     "role": "Guard",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "27",
+    "id": "33",
     "code": "L190",
     "name": "Deep Detective",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Detective.",
@@ -378,7 +378,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "28",
+    "id": "34",
     "code": "L191 -1",
     "name": "Treasure Hunter",
     "description": "A common lobster collectible from the Lobster Empire. Role: Hunter.",
@@ -388,11 +388,11 @@
     "rarity": "Common",
     "attributes": "Role:Hunter;Power:3;Luck:4",
     "role": "Hunter",
-    "price": 300000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "29",
+    "id": "35",
     "code": "L191-2",
     "name": "Ice Fisher",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Fisher.",
@@ -406,7 +406,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "30",
+    "id": "36",
     "code": "L192",
     "name": "Storm Sailor",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Sailor.",
@@ -416,11 +416,11 @@
     "rarity": "Rare",
     "attributes": "Role:Sailor;Power:7;Luck:5",
     "role": "Sailor",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "31",
+    "id": "37",
     "code": "L194",
     "name": "Golden Advisor",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Advisor.",
@@ -434,7 +434,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "32",
+    "id": "38",
     "code": "L195",
     "name": "Jade Collector",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Collector.",
@@ -444,11 +444,11 @@
     "rarity": "Rare",
     "attributes": "Role:Collector;Power:3;Luck:3",
     "role": "Collector",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "33",
+    "id": "39",
     "code": "L196",
     "name": "Twilight Runner",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Runner.",
@@ -462,7 +462,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "34",
+    "id": "40",
     "code": "L197",
     "name": "Coral Bard",
     "description": "A common lobster collectible from the Lobster Empire. Role: Bard.",
@@ -472,11 +472,11 @@
     "rarity": "Common",
     "attributes": "Role:Bard;Power:6;Luck:7",
     "role": "Bard",
-    "price": 300000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "35",
+    "id": "41",
     "code": "L198",
     "name": "Ancient Diver",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Diver.",
@@ -490,7 +490,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "36",
+    "id": "42",
     "code": "L199",
     "name": "Shell Smith",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Smith.",
@@ -500,11 +500,11 @@
     "rarity": "Rare",
     "attributes": "Role:Smith;Power:10;Luck:5",
     "role": "Smith",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "37",
+    "id": "43",
     "code": "L2-1",
     "name": "Frost Sentinel",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Guard.",
@@ -518,7 +518,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "38",
+    "id": "44",
     "code": "L2-2",
     "name": "Moon Trawler",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Sailor.",
@@ -528,11 +528,11 @@
     "rarity": "Rare",
     "attributes": "Role:Sailor;Power:4;Luck:10",
     "role": "Sailor",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "39",
+    "id": "45",
     "code": "L2",
     "name": "Reef Healer",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Healer.",
@@ -546,7 +546,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "40",
+    "id": "46",
     "code": "L200",
     "name": "Anchor Keeper",
     "description": "A common lobster collectible from the Lobster Empire. Role: Keeper.",
@@ -556,11 +556,11 @@
     "rarity": "Common",
     "attributes": "Role:Keeper;Power:5;Luck:6",
     "role": "Keeper",
-    "price": 300000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "41",
+    "id": "47",
     "code": "L202",
     "name": "Star Navigator",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Navigator.",
@@ -574,7 +574,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "42",
+    "id": "48",
     "code": "L203",
     "name": "Kelp Farmer",
     "description": "A legendary lobster collectible from the Lobster Empire. Role: Farmer.",
@@ -584,11 +584,11 @@
     "rarity": "Legendary",
     "attributes": "Role:Farmer;Power:10;Luck:5",
     "role": "Farmer",
-    "price": 2600000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "43",
+    "id": "49",
     "code": "L205",
     "name": "Wave Rider",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Rider.",
@@ -602,7 +602,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "44",
+    "id": "50",
     "code": "L206",
     "name": "Cupid Claw",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Matchmaker.",
@@ -612,11 +612,11 @@
     "rarity": "Rare",
     "attributes": "Role:Matchmaker;Power:8;Luck:8",
     "role": "Matchmaker",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "45",
+    "id": "51",
     "code": "L207",
     "name": "Ruby Knight",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Knight.",
@@ -630,7 +630,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "46",
+    "id": "52",
     "code": "L208",
     "name": "Silent Scout",
     "description": "A common lobster collectible from the Lobster Empire. Role: Scout.",
@@ -640,11 +640,11 @@
     "rarity": "Common",
     "attributes": "Role:Scout;Power:3;Luck:9",
     "role": "Scout",
-    "price": 300000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "47",
+    "id": "53",
     "code": "L209",
     "name": "Harbor Master",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Master.",
@@ -658,7 +658,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "48",
+    "id": "54",
     "code": "L210",
     "name": "Deep Blacksmith",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Smith.",
@@ -668,11 +668,11 @@
     "rarity": "Rare",
     "attributes": "Role:Smith;Power:4;Luck:7",
     "role": "Smith",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "49",
+    "id": "55",
     "code": "L211",
     "name": "Lantern Guide",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Guide.",
@@ -686,7 +686,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "50",
+    "id": "56",
     "code": "L212",
     "name": "Tide Caller",
     "description": "A rare lobster collectible from the Lobster Empire. Role: Caller.",
@@ -696,11 +696,11 @@
     "rarity": "Rare",
     "attributes": "Role:Caller;Power:10;Luck:3",
     "role": "Caller",
-    "price": 800000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   },
   {
-    "id": "51",
+    "id": "57",
     "code": "L213",
     "name": "Crystal Diver",
     "description": "A epic lobster collectible from the Lobster Empire. Role: Diver.",
@@ -714,7 +714,7 @@
     "creator": "ClawBay Studio"
   },
   {
-    "id": "52",
+    "id": "58",
     "code": "L3",
     "name": "Ocean Sovereign",
     "description": "A legendary lobster collectible from the Lobster Empire. Role: Sovereign.",
@@ -724,7 +724,7 @@
     "rarity": "Legendary",
     "attributes": "Role:Sovereign;Power:3;Luck:4",
     "role": "Sovereign",
-    "price": 2600000,
+    "price": 1500000,
     "creator": "ClawBay Studio"
   }
 ]

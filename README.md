@@ -127,6 +127,8 @@ gnokey query vm/qpkgmeta_json -data "gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hg
 - 交易哈希：`W3tOC4iEYmq1m1nfvtPActEeqquWF0hgdYkH0rymZ4g=`
 - 真实购买交易：`v4RVxEi2J6fhlPRIaZuIJwZ0orANoHYDZ4xfl9sgzaQ=`
 - 52 件英文龙虾藏品已全部铸造，链上总供应量 `58`（含 6 件初始藏品）；批量铸造命令：`python scripts/mint_all.py 0 52`
+- 51 件藏品已真实挂单（每笔 1.5 GNOT），可在市场页直接购买；批量挂单命令：`python scripts/list_all.py 1500000`。另有两件在交易测试中售出（ID 7、9），当前成交数 `TradeCount()=3`。
+- 前端种子数据的 ID 与链上 ID 对齐（7–58），本地 `file://` 预览下购买也会调用正确的链上藏品；已挂单藏品显示 "Buy now"，售罄显示 "Not listed"。
 
 ---
 
