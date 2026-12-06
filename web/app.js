@@ -266,7 +266,7 @@
 
   function updateStats() {
     $("#statSupply").textContent = allItems().length;
-    $("#statChain").textContent = state.chainItems.filter((x) => !/^([1-6])$/.test(String(x.id || ""))).length;
+    $("#statChain").textContent = state.chainItems.length;
     $("#statTrades").textContent = state.trades;
   }
 
