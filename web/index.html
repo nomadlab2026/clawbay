@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ClawBay — 龙虾帝国的可爱 NFT 交易市场，运行在 Gno.land Onyx 测试网。" />
+  <title>ClawBay · 龙虾帝国 NFT 交易市场</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#/market" data-view="market">
+      <span class="brand-emoji">🦞</span>
+      <span class="brand-text">ClawBay<small>龙虾帝国 NFT 市场</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <button class="nav-link active" data-view="market">🏝️ 市场</button>
+      <button class="nav-link" data-view="create">✨ 创作</button>
+      <button class="nav-link" data-view="mine">🐚 我的</button>
+      <button class="nav-link" data-view="about">📖 关于</button>
+    </nav>
+    <div class="header-actions">
+      <span class="network-pill"><i></i> Onyx 测试网</span>
+      <button id="walletBtn" class="btn btn-wallet">连接 Adena</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 市场 -->
+    <section id="view-market" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">🦞 欢迎来到龙虾帝国</span>
+          <h1>把你的龙虾<br /><em>收藏进海底海湾</em></h1>
+          <p>一个可爱的 NFT 交易市场：上传图片即可铸造龙虾，也能交易游戏道具。所有交易在 Gno.land 测试网真实结算。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-view="create">➕ 创作我的 NFT</button>
+            <a class="btn btn-ghost" href="#market-grid">🔍 逛逛市场</a>
+          </div>
+          <div class="hero-note">💡 没有钱包也能用「演示模式」体验完整流程</div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/lobsters/L001_thumb.jpg" alt="龙虾帝国收藏品" />
+          <span class="float-tag tag-1">稀有度 ★★★</span>
+          <span class="float-tag tag-2">游戏道具</span>
+          <span class="float-tag tag-3">已上链 ✓</span>
+        </div>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat"><b id="statSupply">24</b><span>精选藏品</span></div>
+        <div class="stat"><b id="statChain">6</b><span>链上藏品</span></div>
+        <div class="stat"><b id="statTrades">0</b><span>成交次数</span></div>
+        <div class="stat"><b>100%</b><span>测试网运行</span></div>
+      </div>
+
+      <section id="market-grid" class="market-section">
+        <div class="section-head">
+          <div>
+            <h2>🏝️ 海湾集市</h2>
+            <p>点开藏品查看详情，链上商品可以直接用 GNOT 购买</p>
+          </div>
+          <div id="dataBadge" class="data-badge">正在连接链上数据…</div>
+        </div>
+        <div class="toolbar">
+          <div class="search-box">
+            <span>🔎</span>
+            <input id="searchInput" type="search" placeholder="搜索名字、职业或稀有度…" />
+          </div>
+          <div class="chips" id="filterChips">
+            <button class="chip active" data-filter="all">全部</button>
+            <button class="chip" data-filter="lobster">🦞 龙虾角色</button>
+            <button class="chip" data-filter="game-item">⚔️ 游戏道具</button>
+            <button class="chip" data-filter="mine">🐚 我的</button>
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="排序">
+            <option value="latest">最新上架</option>
+            <option value="priceAsc">价格从低到高</option>
+            <option value="priceDesc">价格从高到低</option>
+            <option value="rarity">稀有度优先</option>
+          </select>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div id="emptyState" class="empty-state" hidden>没有找到符合条件的藏品 🐚</div>
+      </section>
+    </section>
+
+    <!-- 创作 -->
+    <section id="view-create" class="view">
+      <div class="panel-head">
+        <span class="eyebrow">✨ 创作工坊</span>
+        <h1>把你的图片变成 NFT</h1>
+        <p>上传一张图片，填写信息，即可铸造属于龙虾帝国的藏品。</p>
+      </div>
+      <div class="create-layout">
+        <form id="mintForm" class="create-form">
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <div class="upload-icon">🦞</div>
+              <b>点击或拖拽图片到这里</b>
+              <span>支持 PNG / JPG / GIF，建议正方形</span>
+            </div>
+            <img id="uploadPreview" alt="预览" hidden />
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>藏品名称 *</span>
+              <input id="mintName" required maxlength="40" placeholder="例如：熔岩钳王" />
+            </label>
+            <label class="field">
+              <span>图片地址（可选）</span>
+              <input id="mintUri" placeholder="https://… 或 ipfs://…，留空则使用本地演示" />
+            </label>
+          </div>
+          <label class="field">
+            <span>描述</span>
+            <textarea id="mintDesc" rows="3" maxlength="200" placeholder="讲讲这只龙虾的故事…"></textarea>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>分类</span>
+              <select id="mintCategory">
+                <option value="lobster">🦞 龙虾角色</option>
+                <option value="game-item">⚔️ 游戏道具</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>稀有度</span>
+              <select id="mintRarity">
+                <option>普通</option>
+                <option>稀有</option>
+                <option selected>史诗</option>
+                <option>传说</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>属性（用逗号分隔）</span>
+              <input id="mintAttrs" placeholder="力量 8, 幸运 6" />
+            </label>
+            <label class="field">
+              <span>初始售价（GNOT，可选）</span>
+              <input id="mintPrice" type="number" min="0" step="0.1" placeholder="0.5" />
+            </label>
+          </div>
+
+          <div class="mint-options">
+            <label class="switch-line">
+              <input type="checkbox" id="demoMode" checked />
+              <span><b>演示模式</b><small>图片保存在浏览器本地，无需钱包即可体验</small></span>
+            </label>
+            <div class="ipfs-hint" id="ipfsHint">💡 想真正上链？关闭演示模式并连接 Adena 钱包，填入图片的 https:// 或 ipfs:// 地址。</div>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" id="mintSubmit">✨ 铸造 NFT</button>
+        </form>
+
+        <aside class="create-tips">
+          <h3>🧭 创作小贴士</h3>
+          <ol>
+            <li>演示模式会把图片存到浏览器，刷新后仍在。</li>
+            <li>链上铸造只存储图片地址，建议先把图片上传到 IPFS。</li>
+            <li>铸造后可在本页直接上架、取消或转账。</li>
+            <li>龙虾系列藏品未来可作为「龙虾帝国」游戏资产。</li>
+          </ol>
+          <div class="tip-card">
+            <b>🌊 关于网络</b>
+            <p>当前使用 Gno.land Onyx 测试网，GNOT 为测试代币，无真实价值。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 我的 -->
+    <section id="view-mine" class="view">
+      <div class="panel-head">
+        <span class="eyebrow">🐚 我的海湾</span>
+        <h1>我的藏品</h1>
+        <p id="mineHint">连接钱包后可查看链上属于你的藏品；演示模式下显示本地铸造的藏品。</p>
+      </div>
+      <div id="mineGrid" class="grid"></div>
+    </section>
+
+    <!-- 关于 -->
+    <section id="view-about" class="view">
+      <div class="panel-head">
+        <span class="eyebrow">📖 关于 ClawBay</span>
+        <h1>一个为龙虾帝国而生的海湾市场</h1>
+      </div>
+      <div class="about-grid">
+        <article class="about-card">
+          <h3>🦞 龙虾帝国资产</h3>
+          <p>精选龙虾图片经过去背、可爱背景与边框处理后，成为可交易的数字藏品，未来可接入游戏。</p>
+        </article>
+        <article class="about-card">
+          <h3>⛓️ 真实链上交易</h3>
+          <p>市场合约部署在 Gno.land Onyx 测试网，支持铸造、上架、购买与转账，交易使用 ugnot 结算。</p>
+        </article>
+        <article class="about-card">
+          <h3>🎨 上传即创作</h3>
+          <p>任何人都可以上传图片生成 NFT；演示模式让没有钱包的访客也能完整体验。</p>
+        </article>
+        <article class="about-card">
+          <h3>🌐 子页面集成</h3>
+          <p>本市场作为 nomadlab.site 的子页面运行，所有资源使用相对路径，便于直接部署到 /market/。</p>
+        </article>
+      </div>
+      <div class="about-links">
+        <a id="realmLink" href="#" target="_blank" rel="noopener">🔗 查看链上合约</a>
+        <a href="https://dorahacks.io/hackathon/gnome-tavern/build" target="_blank" rel="noopener">🏆 DoraHacks 参赛页</a>
+        <a href="https://www.nomadlab.site" target="_blank" rel="noopener">🏠 返回 NomadLab</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>🦞 ClawBay · 龙虾帝国 NFT 市场</span>
+    <span>Gno.land Onyx 测试网 · 测试代币无真实价值</span>
+    <span>Made with 💖 by NomadLab</span>
+  </footer>
+
+  <!-- 详情弹窗 -->
+  <div id="detailModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" data-close aria-label="关闭">✕</button>
+      <div class="modal-body">
+        <div class="modal-image"><img id="detailImage" alt="" /></div>
+        <div class="modal-info">
+          <span id="detailRarity" class="rarity-badge">史诗</span>
+          <h2 id="detailTitle">藏品名称</h2>
+          <p id="detailDesc" class="detail-desc"></p>
+          <div class="detail-meta">
+            <div><span>编号</span><b id="detailId">#1</b></div>
+            <div><span>分类</span><b id="detailCategory">龙虾角色</b></div>
+            <div><span>属性</span><b id="detailAttrs">—</b></div>
+            <div><span>持有者</span><b id="detailOwner">—</b></div>
+          </div>
+          <div class="price-row">
+            <span>当前价格</span>
+            <b id="detailPrice">—</b>
+          </div>
+          <div class="modal-actions" id="detailActions"></div>
+          <div class="tx-hint" id="txHint"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="assets/lobsters/meta.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Secrets / local keyrings — never commit these
+.tmp_keyring/
+*.keyring/
+*_keyring/
+.env
+
+# Tooling caches
+node_modules/
+.tmp_pw/
+__pycache__/
+*.pyc
+
+# Raw recording intermediate
+docs/_video/
+*.webm
+
+# OS files
+Thumbs.db
+.DS_Store

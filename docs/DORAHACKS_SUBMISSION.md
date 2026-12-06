@@ -1,0 +1,95 @@
+# DoraHacks 参赛提交材料 · ClawBay
+
+比赛：[Gnome Tavern Hackathon | Gno.land](https://dorahacks.io/hackathon/gnome-tavern/build)
+提交入口：比赛页右上角 **Submit BUIDL**
+截止时间：2026-12-18 01:00 UTC（DoraHacks 页面显示 UTC+1 为 02:00）
+
+---
+
+## 1. 基本信息
+
+| 字段 | 建议填写内容 |
+| --- | --- |
+| Project name | **ClawBay** |
+| Logo | `web/assets/lobsters/L001_thumb.jpg`（或用首页截图裁切） |
+| One-line description | A cute NFT marketplace for the Lobster Empire game universe, live on Gno.land testnet. |
+| Tags | `Crypto / Web3`, `GameFi`, `NFT`, `Gno.land` |
+| Public repository | `<把本地 clawbay 仓库推送到 GitHub 后粘贴链接>` |
+| Deployment link | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay |
+| Demo video | `<上传 docs/clawbay-demo.mp4 到 YouTube 后粘贴链接>` |
+| README | [仓库根目录 README.md](../README.md) |
+
+> ⚠️ 项目名称不要带 "Gno" 前缀或官方误导性品牌，ClawBay 符合规则。
+
+---
+
+## 2. Short description（英文，可直接粘贴）
+
+**ClawBay** is a cute NFT marketplace for the **Lobster Empire** game universe. Builders can upload an image and mint an NFT, trade lobster collectibles and in-game item NFTs, and settle every listing and purchase on the **Gno.land Onyx testnet** with ugnot. A self-contained Gno realm handles minting, listings, payments and transfers, while a responsive static frontend connects to Adena and reads live chain state through `vm/qeval`. A no-wallet demo mode lets anyone try the full flow.
+
+---
+
+## 3. Long description（英文，可直接粘贴）
+
+### What problem does it solve?
+
+Game communities need a simple, playful place to turn characters and item art into verifiable on-chain assets. Most NFT marketplaces are heavy, formal and expensive to use. ClawBay makes the experience friendly: pick a lobster, upload your own art, list it, and trade it with testnet GNOT.
+
+### What did we build?
+
+- **A real Gno realm** (`gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay`) implementing GRC721-style ownership plus a marketplace: `Mint`, `ListForSale`, `CancelSale`, `Buy`, `Transfer`, `Withdraw`, and read-only queries. `Buy` validates direct user calls and exact `ugnot` payments via `unsafe.OriginSend()`, then pays the seller with the realm banker.
+- **A curated Lobster Empire collection**: 24 original lobster illustrations were de-checkerboarded, framed on pastel cards, tagged with rarity and names, and exported as web-ready images. Six of them are seeded on-chain at deployment.
+- **A static cute-style frontend** that works as a subpage of `nomadlab.site`. It supports browsing, filtering, search, sorting, item detail, Adena wallet connection, on-chain minting and trading, plus a local demo mode for visitors without a wallet.
+- **Tests and reproducible scripts**: `gno test` filetests cover the full trade lifecycle; Python script regenerates the assets; Playwright script records the demo video.
+
+### How is Gno.land used?
+
+The marketplace logic is written in Gno and deployed on Onyx testnet. The frontend reads realm state through `vm/qeval` and signs transactions through Adena's `DoContract` message (`/vm.m_call`). The realm's `Render()` function also produces a gnoweb gallery, so the deployment URL is useful even without the frontend.
+
+### Live proof
+
+- Deployment height: `1665837`, tx `W3tOC4iEYmq1m1nfvtPActEeqquWF0hgdYkH0rymZ4g=`
+- Real purchase tx: `v4RVxEi2J6fhlPRIaZuIJwZ0orANoHYDZ4xfl9sgzaQ=`
+- `TradeCount()` returns `1`, `OwnerOf("1")` returns the buyer address.
+
+### Roadmap
+
+Connect the lobster NFTs to the upcoming Lobster Empire game as inventory assets, add IPFS pinning configuration in the UI, and move to mainnet after testnet validation.
+
+---
+
+## 4. 提交前检查清单
+
+| 赛事要求 | 状态 | 位置 |
+| --- | --- | --- |
+| Gno.land 测试网可用部署 + 链接 | ✅ | 部署链接见上 |
+| 公开代码仓库 | ⬜ | 推送 `clawbay/` 到 GitHub 后填写 |
+| 真实 Gno 组件（realm / package） | ✅ | `contract/clawbay.gno` |
+| README 说明项目与使用方式 | ✅ | `README.md` |
+| 演示视频 | ✅ 文件 / ⬜ 公网链接 | `docs/clawbay-demo.mp4`，上传后填 YouTube 链接 |
+| 简短项目描述 | ✅ | 上文 Short description |
+| 项目名不含 "Gno" 前缀 | ✅ | ClawBay |
+
+---
+
+## 5. 演示视频说明
+
+文件：`docs/clawbay-demo.mp4`（约 2.1 MB，1280×800，H.264）
+
+视频依次展示：
+1. 首页与链上实时统计（6 件链上藏品、1 次真实成交）；
+2. 海湾集市筛选与藏品详情弹窗；
+3. 创作工坊上传图片、填写信息并铸造演示 NFT；
+4. 新藏品出现在市场并可查看详情；
+5. 关于页面与链上合约链接。
+
+上传 YouTube 后在 DoraHacks 表单粘贴链接即可获得预览。
+
+---
+
+## 6. 评分维度对应
+
+- **Technical quality (40%)**：自包含 realm、支付安全、测试覆盖、真实交易哈希。
+- **User appeal (20%)**：可爱视觉、拖拽上传、演示模式、响应式。
+- **Creativity (20%)**：龙虾帝国世界观 + 游戏道具 NFT + 主页子页面集成。
+- **Docs & demo (20%)**：README、本文档、演示视频、截图、可复现脚本。
