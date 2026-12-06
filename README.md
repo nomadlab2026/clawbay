@@ -4,56 +4,56 @@
 
 Anyone can upload an image to mint an NFT, browse the featured Lobster Empire collection, trade in-game items and digital collectibles, and use Adena to buy, list, cancel and transfer on chain. A no-wallet demo mode lets judges and visitors try the full flow. The UI is entirely in English and the site is designed to live at `nomadlab.site/market/`.
 
-> 项目名称不含 "Gno" 前缀，符合 Gnome Tavern Hackathon 的命名规则。
+> The project name does not start with "Gno", in compliance with the Gnome Tavern Hackathon naming rules.
 
 ---
 
-## 🏆 参赛信息
+## 🏆 Hackathon
 
-| 项目 | 内容 |
+| Item | Details |
 | --- | --- |
-| 比赛 | [Gnome Tavern Hackathon \| Gno.land (DoraHacks)](https://dorahacks.io/hackathon/gnome-tavern/build) |
-| 赛道 | Default Track |
-| 部署链接 | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay |
-| 链上路径 | `gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay` |
-| 网络 | Onyx 测试网，chain id `onyx-1` |
-| 演示视频 | [`docs/clawbay-demo.mp4`](docs/clawbay-demo.mp4) |
-| 提交说明 | [`docs/DORAHACKS_SUBMISSION.md`](docs/DORAHACKS_SUBMISSION.md) |
-| 首页集成 | 作为 `nomadlab.site/market/` 子页面部署，资源全部使用相对路径 |
+| Hackathon | [Gnome Tavern Hackathon \| Gno.land (DoraHacks)](https://dorahacks.io/hackathon/gnome-tavern/build) |
+| Track | Default Track |
+| Live deployment | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay |
+| On-chain path | `gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay` |
+| Network | Onyx testnet, chain id `onyx-1` |
+| Demo video | [`docs/clawbay-demo.mp4`](docs/clawbay-demo.mp4) |
+| Submission notes | [`docs/DORAHACKS_SUBMISSION.md`](docs/DORAHACKS_SUBMISSION.md) |
+| Homepage integration | Deployed as a subpage at `nomadlab.site/market/`; all assets use relative paths |
 
 ---
 
-## ✨ 功能
+## ✨ Features
 
-### 链上（Gno realm）
-- `Mint(name, description, imageURI, category, rarity, attributes)` — 铸造 NFT
-- `ListForSale(id, price)` — 上架，价格单位为 `ugnot`
-- `CancelSale(id)` — 取消上架
-- `Buy(id)` — 购买；只接受直接用户调用，严格校验附带的 ugnot 金额
-- `Transfer(id, to)` — 转账给其他地址
-- `Withdraw(amount)` — 管理员提取市场余额
-- `TotalSupply()` / `TradeCount()` / `OwnerOf()` / `BalanceOf()` / `GetAllPiped()` — 只读查询
-- `Render(path)` — gnoweb 页面，部署链接打开即可看到藏品画廊
+### On-chain (Gno realm)
+- `Mint(name, description, imageURI, category, rarity, attributes)` — mint an NFT
+- `ListForSale(id, price)` — list an item; price is denominated in `ugnot`
+- `CancelSale(id)` — cancel a listing
+- `Buy(id)` — buy an item; only direct user calls are accepted, and the attached ugnot amount is strictly validated
+- `Transfer(id, to)` — transfer an item to another address
+- `Withdraw(amount)` — admin withdrawal of the marketplace balance
+- `TotalSupply()` / `TradeCount()` / `OwnerOf()` / `BalanceOf()` / `GetAllPiped()` — read-only queries
+- `Render(path)` — gnoweb page; opening the deployment URL shows the gallery
 
-### 前端（静态站点，全英文）
-- 可爱风格开放市场首页：英雄区、统计、分类筛选、搜索、排序
-- 支持任意创作者铸造的藏品；分类涵盖 Collectible / Game Item / Art / Avatar / Lobster Empire
-- 藏品详情弹窗：属性、持有者、价格、购买/上架/取消/转账
-- 创作工坊：拖拽上传图片、实时预览、链上铸造或本地演示
-- Adena 钱包连接：通过 `window.adena.AddEstablish` / `GetAccount` / `DoContract`
-- 链上状态通过 RPC `vm/qeval` 实时读取，失败时自动降级到演示数据
-- 移动端响应式布局
+### Frontend (static site, English-only)
+- Cute-style open marketplace homepage: hero section, stats, category filters, search and sorting
+- Shows items minted by any creator; categories include Collectible / Game Item / Art / Avatar / Lobster Empire
+- Item detail modal: attributes, owner, price, and buy / list / cancel / transfer actions
+- Creation studio: drag-and-drop image upload, live preview, on-chain minting or local demo
+- Adena wallet connection via `window.adena.AddEstablish` / `GetAccount` / `DoContract`
+- Live chain state read over RPC `vm/qeval`, with automatic fallback to demo data
+- Responsive layout for mobile devices
 
-### 素材
-精选系列来自 `龙虾图片/优选龙虾/去背景/` 中的 52 张已去背龙虾图，只是市场上架内容的一部分；其他游戏和用户可铸造任意藏品。全部素材与元数据均为英文：
+### Artwork
+The featured collection uses 52 pre-cutout lobster PNGs from `龙虾图片/优选龙虾/去背景/`. It is only part of what the marketplace offers — other games and users can mint any collectible. All artwork and metadata are in English:
 
-1. 直接使用已有的透明 PNG，不改动主体；
-2. 补上柔和的马卡龙渐变背景、圆角白底卡片和珊瑚色边框；
-3. 加入英文稀有度徽章、编号缎带和英文名称；
-4. 输出 800×800 展示图与 400×400 缩略图；
-5. 52 件藏品已全部真实铸造到 Onyx 测试网。
+1. Reuse the existing transparent PNGs as-is, without altering the subject;
+2. Add a soft macaroon-gradient background, a rounded white card and a coral border;
+3. Add English rarity badges, a number ribbon and English names;
+4. Export 800×800 display images and 400×400 thumbnails;
+5. All 52 items have been genuinely minted on the Onyx testnet.
 
-原始图片未被修改。重新生成命令：
+The originals are never modified. Regenerate with:
 
 ```bash
 python scripts/prepare_assets_premium.py
@@ -61,7 +61,7 @@ python scripts/prepare_assets_premium.py
 
 ---
 
-## 🧱 目录结构
+## 🧱 Project structure
 
 ```
 clawbay/
@@ -70,20 +70,21 @@ clawbay/
 │   ├── gnomod.toml
 │   └── filetests/
 │       └── z_0_market_filetest.gno
-├── web/                      # 静态前端，可直接部署到 /market/
+├── web/                      # Static frontend, deployable to /market/
 │   ├── index.html
 │   ├── styles.css
 │   ├── config.js
 │   ├── app.js
-│   └── assets/lobsters/      # 龙虾卡片图、缩略图、meta.json / meta.js
+│   └── assets/lobsters/      # Lobster cards, thumbnails, meta.json / meta.js
 ├── scripts/
-│   ├── prepare_assets_premium.py  # 52 张英文素材批处理
-│   ├── mint_all.py           # 批量铸造清单
-│   ├── mint_list.json        # 52 件藏品元数据
-│   ├── deploy.sh             # 部署与查询命令
-│   └── record_demo.js        # 演示视频录制
+│   ├── prepare_assets_premium.py  # Batch-process the 52 English cards
+│   ├── list_all.py           # Batch-listing script
+│   ├── mint_all.py           # Batch-minting script
+│   ├── mint_list.json        # Metadata for the 52 items
+│   ├── deploy.sh             # Deployment and query commands
+│   └── record_demo.js        # Demo video recorder
 ├── docs/
-│   ├── clawbay-demo.mp4      # 参赛演示视频
+│   ├── clawbay-demo.mp4      # Hackathon demo video
 │   ├── DORAHACKS_SUBMISSION.md
 │   └── preview_home.png
 ├── gnowork.toml
@@ -93,76 +94,76 @@ clawbay/
 
 ---
 
-## 🧪 本地测试
+## 🧪 Local tests
 
 ```bash
 gno test -C contract ./...
 ```
 
-预期输出：`ok . 0.9s`。测试覆盖铸造、上架、购买支付、成交计数、取消上架、转账与余额。
+Expected output: `ok . 0.9s`. The tests cover minting, listing, purchase payments, trade counting, canceling listings, transfers and balances.
 
 ---
 
-## 🚀 部署到测试网
+## 🚀 Deploy to the testnet
 
 ```bash
-# 1. 导入测试网钱包（不要提交密钥到仓库）
+# 1. Import the testnet wallet (never commit keys to the repo)
 gnokey add clawbay --recover -home ./.tmp_keyring
 
-# 2. 领取测试币：https://faucet.gno.land （选择 onyx-1）
+# 2. Get test tokens: https://faucet.gno.land (select onyx-1)
 
-# 3. 部署
+# 3. Deploy
 bash scripts/deploy.sh
 ```
 
-部署后包会先进入 `gpao` 审批队列，状态变为 `live` 后即可查询：
+After deployment, the package first enters the `gpao` approval queue. Once its status becomes `live`, it can be queried:
 
 ```bash
 gnokey query vm/qpkgmeta_json -data "gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay" -remote https://rpc.onyx.testnets.gno.land:443
 ```
 
-当前部署信息：
+Current deployment info:
 
-- 高度：`1665837`
-- 交易哈希：`W3tOC4iEYmq1m1nfvtPActEeqquWF0hgdYkH0rymZ4g=`
-- 真实购买交易：`v4RVxEi2J6fhlPRIaZuIJwZ0orANoHYDZ4xfl9sgzaQ=`
-- 52 件英文龙虾藏品已全部铸造，链上总供应量 `58`（含 6 件初始藏品）；批量铸造命令：`python scripts/mint_all.py 0 52`
-- 51 件藏品已真实挂单（每笔 1.5 GNOT），可在市场页直接购买；批量挂单命令：`python scripts/list_all.py 1500000`。另有两件在交易测试中售出（ID 7、9），当前成交数 `TradeCount()=3`。
-- 前端种子数据的 ID 与链上 ID 对齐（7–58），本地 `file://` 预览下购买也会调用正确的链上藏品；已挂单藏品显示 "Buy now"，售罄显示 "Not listed"。
+- Height: `1665837`
+- Transaction hash: `W3tOC4iEYmq1m1nfvtPActEeqquWF0hgdYkH0rymZ4g=`
+- Real purchase transaction: `v4RVxEi2J6fhlPRIaZuIJwZ0orANoHYDZ4xfl9sgzaQ=`
+- All 52 English lobster items have been minted; on-chain total supply is `58` (6 initial + 52 new). Batch-mint command: `python scripts/mint_all.py 0 52`
+- 51 items are actively listed at 1.5 GNOT each and can be bought directly from the marketplace. Batch-list command: `python scripts/list_all.py 1500000`. Two more items (IDs 7 and 9) were sold in test trades; current `TradeCount()` is `3`.
+- The frontend seed IDs are aligned with the on-chain IDs (7–58), so purchases from a local `file://` preview also target the correct on-chain item. Listed items show a "Buy now" button; sold items show "Not listed".
 
 ---
 
-## 💻 本地预览
+## 💻 Local preview
 
 ```bash
 python -m http.server 8765 --directory web
-# 打开 http://127.0.0.1:8765/
+# Open http://127.0.0.1:8765/
 ```
 
-部署到 `nomadlab.site` 时，把 `web/` 目录内容上传到 `market/` 目录即可。页面中的图片、样式和脚本均为相对路径。
+To deploy under `nomadlab.site`, upload the contents of `web/` to the `market/` directory. All images, styles and scripts use relative paths.
 
 ---
 
-## 🔐 安全说明
+## 🔐 Security notes
 
-- 仓库中**不包含**任何助记词、私钥或密钥环文件；`.gitignore` 已排除临时目录。
-- `Buy` 使用 `unsafe.OriginSend()` 并要求 `cur.Previous().IsUserCall()`，防止跨合约调用伪造付款。
-- 前端在签名前检查钱包 chain id 是否为 `onyx-1`。
-- 测试网 GNOT 无真实价值，请勿使用主网钱包助记词。
+- The repository contains **no** mnemonic phrases, private keys or keyring files; `.gitignore` excludes temporary directories.
+- `Buy` uses `unsafe.OriginSend()` and requires `cur.Previous().IsUserCall()` to prevent cross-contract calls from faking payments.
+- The frontend checks that the wallet chain id is `onyx-1` before signing.
+- Testnet GNOT has no real value; never use a mainnet wallet mnemonic for testing.
 
 ---
 
-## 🏅 评分项对应
+## 🏅 Judging criteria mapping
 
-| 评审维度 | 本项目的体现 |
+| Criterion | How this project addresses it |
 | --- | --- |
-| 技术质量 40% | 自包含 Gno realm、支付安全校验、filetest 覆盖、Adena 交易生命周期 |
-| 用户吸引力 20% | 可爱视觉、拖拽上传、无需钱包也能体验、移动端适配 |
-| 创意 20% | 面向所有游戏与创作者的开放市场 + 龙虾帝国精选系列 + 游戏道具 NFT |
-| 文档与演示 20% | 本 README、提交说明、演示视频、截图、可复现脚本 |
+| Technical quality 40% | Self-contained Gno realm, payment validation, filetest coverage, full Adena transaction lifecycle |
+| User appeal 20% | Cute visuals, drag-and-drop upload, usable without a wallet, mobile-friendly |
+| Creativity 20% | Open marketplace for all games and creators + featured Lobster Empire collection + in-game item NFTs |
+| Documentation & demo 20% | This README, submission notes, demo video, screenshots and reproducible scripts |
 
 ---
 
 ## License
 
-MIT — 详见 [LICENSE](LICENSE)。项目代码与素材版权归作者所有，比赛主办方获得展示许可。
+MIT — see [LICENSE](LICENSE). Project code and artwork are copyrighted by the author; the hackathon organizers receive permission to display them.
