@@ -252,13 +252,14 @@
     }
   }
 
+  const WALLET_ICON = '<img src="assets/adena-icon.png" alt="" class="wallet-icon" /> ';
   function updateWalletUI() {
     const btn = $("#walletBtn");
     if (state.account && state.account.address) {
-      btn.textContent = "🦞 " + shortAddr(state.account.address);
+      btn.innerHTML = WALLET_ICON + esc(shortAddr(state.account.address));
       btn.classList.add("connected");
     } else {
-      btn.textContent = "Connect Adena";
+      btn.innerHTML = WALLET_ICON + "Connect Adena";
       btn.classList.remove("connected");
     }
   }
@@ -365,7 +366,7 @@
       html += '<button class="btn btn-ghost" data-action="transfer">🔁 Transfer</button>';
     }
     if (!state.account || !state.account.address) {
-      html += '<button class="btn btn-ghost" data-action="connect">🦊 Connect wallet</button>';
+      html += '<button class="btn btn-ghost" data-action="connect">' + WALLET_ICON + 'Connect wallet</button>';
     }
     $("#detailActions").innerHTML = html;
     $("#detailModal").hidden = false;
