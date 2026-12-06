@@ -181,12 +181,11 @@ def main():
         description = f"A {rarity.lower()} lobster collectible from the Lobster Empire. Role: {role}."
         price = RARITY_PRICE[rarity]
         uri = f"https://nomadlab.site/market/assets/lobsters/{image_name}"
-        # The on-chain collection has 6 legacy genesis items at IDs 1-6, so
-        # these 52 English items were minted at IDs 7-58. Keep the seed IDs
+        # The GRC721 realm mints this collection at IDs 1-52. Keep seed IDs
         # aligned with the chain IDs so a Buy call always targets the right
         # NFT even when chain data is unavailable (local file:// preview).
         meta.append({
-            "id": str(i + 7),
+            "id": str(i + 1),
             "code": src.stem,
             "name": name,
             "description": description,
@@ -196,8 +195,7 @@ def main():
             "rarity": rarity,
             "attributes": attrs,
             "role": role,
-            # ID 7 was sold in an on-chain test purchase, so it is not listed.
-            "price": 0 if i in (0, 2) else 1_500_000,  # IDs 7,9 sold in chain tests
+            "price": 1_500_000,
             "creator": "ClawBay Studio",
         })
         mint_list.append({

@@ -14,8 +14,8 @@ Anyone can upload an image to mint an NFT, browse the featured Lobster Empire co
 | --- | --- |
 | Hackathon | [Gnome Tavern Hackathon \| Gno.land (DoraHacks)](https://dorahacks.io/hackathon/gnome-tavern/build) |
 | Track | Default Track |
-| Live deployment | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay |
-| On-chain path | `gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay` |
+| Live deployment | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721 |
+| On-chain path | `gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721` |
 | Network | Onyx testnet, chain id `onyx-1` |
 | Demo video | [`docs/clawbay-demo.mp4`](docs/clawbay-demo.mp4) |
 | Submission notes | [`docs/DORAHACKS_SUBMISSION.md`](docs/DORAHACKS_SUBMISSION.md) |
@@ -25,14 +25,17 @@ Anyone can upload an image to mint an NFT, browse the featured Lobster Empire co
 
 ## ✨ Features
 
-### On-chain (Gno realm)
-- `Mint(name, description, imageURI, category, rarity, attributes)` — mint an NFT
+### On-chain (Gno realm, standard GRC721)
+The realm is built on the standard `gno.land/p/nt/grc721/v0` package. It emits the canonical `NewToken` and `Transfer` events, so purchased NFTs are picked up by the Adena wallet's NFT tab.
+
+- `Mint(name, description, imageURI, category, rarity, attributes)` — mint an NFT to the caller
 - `ListForSale(id, price)` — list an item; price is denominated in `ugnot`
 - `CancelSale(id)` — cancel a listing
 - `Buy(id)` — buy an item; only direct user calls are accepted, and the attached ugnot amount is strictly validated
 - `Transfer(id, to)` — transfer an item to another address
 - `Withdraw(amount)` — admin withdrawal of the marketplace balance
-- `TotalSupply()` / `TradeCount()` / `OwnerOf()` / `BalanceOf()` / `GetAllPiped()` — read-only queries
+- `Name()` / `Symbol()` / `BalanceOf(owner)` / `OwnerOf(tokenID)` / `TokenURI(id)` — GRC721 wallet discovery interface
+- `TotalSupply()` / `TradeCount()` / `OwnerOfString()` / `BalanceOfString()` / `GetNFT()` / `GetAllPiped()` — read-only queries
 - `Render(path)` — gnoweb page; opening the deployment URL shows the gallery
 
 ### Frontend (static site, English-only)
@@ -65,11 +68,16 @@ python scripts/prepare_assets_premium.py
 
 ```
 clawbay/
-├── contract/                 # Gno realm
+├── contract/                 # Original self-contained Gno realm (legacy)
 │   ├── clawbay.gno
 │   ├── gnomod.toml
 │   └── filetests/
 │       └── z_0_market_filetest.gno
+├── contract721/              # Active standard GRC721 marketplace realm
+│   ├── clawbay721.gno
+│   ├── gnomod.toml
+│   └── filetests/
+│       └── z_0_grc721_market_filetest.gno
 ├── web/                      # Static frontend, deployable to /market/
 │   ├── index.html
 │   ├── styles.css
@@ -78,8 +86,10 @@ clawbay/
 │   └── assets/lobsters/      # Lobster cards, thumbnails, meta.json / meta.js
 ├── scripts/
 │   ├── prepare_assets_premium.py  # Batch-process the 52 English cards
-│   ├── list_all.py           # Batch-listing script
-│   ├── mint_all.py           # Batch-minting script
+│   ├── list_all.py           # Batch-listing script (legacy realm)
+│   ├── mint_all.py           # Batch-minting script (legacy realm)
+│   ├── mint_all_721.py       # Batch-minting script (GRC721 realm)
+│   ├── list_all_721.py       # Batch-listing script (GRC721 realm)
 │   ├── mint_list.json        # Metadata for the 52 items
 │   ├── deploy.sh             # Deployment and query commands
 │   └── record_demo.js        # Demo video recorder
@@ -119,17 +129,17 @@ bash scripts/deploy.sh
 After deployment, the package first enters the `gpao` approval queue. Once its status becomes `live`, it can be queried:
 
 ```bash
-gnokey query vm/qpkgmeta_json -data "gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay" -remote https://rpc.onyx.testnets.gno.land:443
+gnokey query vm/qpkgmeta_json -data "gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721" -remote https://rpc.onyx.testnets.gno.land:443
 ```
 
 Current deployment info:
 
-- Height: `1665837`
-- Transaction hash: `W3tOC4iEYmq1m1nfvtPActEeqquWF0hgdYkH0rymZ4g=`
-- Real purchase transaction: `v4RVxEi2J6fhlPRIaZuIJwZ0orANoHYDZ4xfl9sgzaQ=`
-- All 52 English lobster items have been minted; on-chain total supply is `58` (6 initial + 52 new). Batch-mint command: `python scripts/mint_all.py 0 52`
-- 51 items are actively listed at 1.5 GNOT each and can be bought directly from the marketplace. Batch-list command: `python scripts/list_all.py 1500000`. Two more items (IDs 7 and 9) were sold in test trades; current `TradeCount()` is `3`.
-- The frontend seed IDs are aligned with the on-chain IDs (7–58), so purchases from a local `file://` preview also target the correct on-chain item. Listed items show a "Buy now" button; sold items show "Not listed".
+- GRC721 realm deployment height: `1668252`, tx `h5mz2FbDUFrwMC+4bRkh6YVZkIggI0TpD8tSNSVJOic=`
+- All 52 English lobster items are minted on the GRC721 realm at IDs `1`–`52`; `TotalSupply()` returns `52`. Batch-mint command: `python scripts/mint_all_721.py 0 52`
+- All 52 items were listed at 1.5 GNOT each (`python scripts/list_all_721.py 1500000`); a real end-to-end purchase moved NFT #52 to a test buyer at tx `MiSEwiBFEup489tfjFZ/WNWDdFhUJAIfOkNwdvM0jUA=`, and `TradeCount()` now returns `1`.
+- The realm emits standard `NewToken` / `Transfer` events from `gno.land/p/nt/grc721/v0`. The purchase transaction is indexed by the Onyx GraphQL indexer with a `Transfer` event (`to` = buyer, `tokenId` = `52`), which is how Adena discovers wallet NFTs.
+- Frontend seed IDs are aligned with the on-chain IDs (`1`–`52`), so purchases from a local `file://` preview also target the correct on-chain item. Listed items show a "Buy now" button.
+- The original self-contained realm remains deployed at `.../clawbay` for reference (supply `58`, 3 test trades), but the frontend and all new activity use the GRC721 realm above.
 
 ---
 
@@ -157,7 +167,7 @@ To deploy under `nomadlab.site`, upload the contents of `web/` to the `market/` 
 
 | Criterion | How this project addresses it |
 | --- | --- |
-| Technical quality 40% | Self-contained Gno realm, payment validation, filetest coverage, full Adena transaction lifecycle |
+| Technical quality 40% | Standard GRC721 realm with wallet-discoverable events, payment validation, filetest coverage, full Adena transaction lifecycle |
 | User appeal 20% | Cute visuals, drag-and-drop upload, usable without a wallet, mobile-friendly |
 | Creativity 20% | Open marketplace for all games and creators + featured Lobster Empire collection + in-game item NFTs |
 | Documentation & demo 20% | This README, submission notes, demo video, screenshots and reproducible scripts |

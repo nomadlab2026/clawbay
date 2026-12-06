@@ -15,7 +15,7 @@
 | One-line description | An open, cute NFT marketplace for games, creators and communities, live on Gno.land testnet. |
 | Tags | `Crypto / Web3`, `GameFi`, `NFT`, `Gno.land` |
 | Public repository | `<把本地 clawbay 仓库推送到 GitHub 后粘贴链接>` |
-| Deployment link | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay |
+| Deployment link | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721 |
 | Demo video | `<上传 docs/clawbay-demo.mp4 到 YouTube 后粘贴链接>` |
 | README | [仓库根目录 README.md](../README.md) |
 
@@ -25,7 +25,7 @@
 
 ## 2. Short description（英文，可直接粘贴）
 
-**ClawBay** is an open, cute NFT marketplace for **games, creators and communities** on the **Gno.land Onyx testnet**. Anyone can upload an image and mint an NFT, trade in-game items, digital art and collectibles, and settle every listing and purchase with ugnot. A self-contained Gno realm handles minting, listings, payments and transfers, while a fully English, responsive static frontend connects to Adena and reads live chain state through `vm/qeval`. A no-wallet demo mode lets anyone try the full flow. A featured Lobster Empire collection of 52 items showcases how a game can issue its own assets.
+**ClawBay** is an open, cute NFT marketplace for **games, creators and communities** on the **Gno.land Onyx testnet**. Anyone can upload an image and mint an NFT, trade in-game items, digital art and collectibles, and settle every listing and purchase with ugnot. A standard GRC721 Gno realm handles minting, listings, payments and transfers; because it emits canonical `NewToken` and `Transfer` events, purchased NFTs show up in the Adena wallet's NFT tab. A fully English, responsive static frontend connects to Adena and reads live chain state through `vm/qeval`. A no-wallet demo mode lets anyone try the full flow. A featured Lobster Empire collection of 52 items showcases how a game can issue its own assets.
 
 ---
 
@@ -37,7 +37,7 @@ Game communities, creators and fan communities need a simple, playful place to t
 
 ### What did we build?
 
-- **A real Gno realm** (`gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay`) implementing GRC721-style ownership plus a marketplace: `Mint`, `ListForSale`, `CancelSale`, `Buy`, `Transfer`, `Withdraw`, and read-only queries. `Buy` validates direct user calls and exact `ugnot` payments via `unsafe.OriginSend()`, then pays the seller with the realm banker.
+- **A real Gno realm** (`gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721`) built on the standard `gno.land/p/nt/grc721/v0` package, implementing wallet-discoverable GRC721 ownership plus a marketplace: `Mint`, `ListForSale`, `CancelSale`, `Buy`, `Transfer`, `Withdraw`, and read-only queries. `Buy` validates direct user calls and exact `ugnot` payments via `unsafe.OriginSend()`, then pays the seller with the realm banker and moves the NFT with the standard ledger so Adena indexes the transfer.
 - **A curated Lobster Empire collection**: 52 pre-cutout lobster illustrations were framed on pastel cards with English names and rarity tiers, exported as web-ready images, and minted on-chain with English metadata.
 - **A fully English, cute-style frontend** that works as a subpage of `nomadlab.site`. It is open to any creator: categories include Collectible, Game Item, Art, Avatar and Lobster Empire. It supports browsing, filtering, search, sorting, item detail, Adena wallet connection, on-chain minting and trading, plus a local demo mode for visitors without a wallet.
 - **Tests and reproducible scripts**: `gno test` filetests cover the full trade lifecycle; Python script regenerates the assets; Playwright script records the demo video.
@@ -48,11 +48,12 @@ The marketplace logic is written in Gno and deployed on Onyx testnet. The fronte
 
 ### Live proof
 
-- Deployment height: `1665837`, tx `W3tOC4iEYmq1m1nfvtPActEeqquWF0hgdYkH0rymZ4g=`
-- Real purchase tx: `v4RVxEi2J6fhlPRIaZuIJwZ0orANoHYDZ4xfl9sgzaQ=`
-- 52 English lobster NFTs minted on-chain; `TotalSupply()` returns `58` (6 initial + 52 new).
-- 51 NFTs are actively listed at 1.5 GNOT each and can be bought directly from the marketplace (`python scripts/list_all.py 1500000`).
-- `TradeCount()` returns `3` after three real on-chain test trades; ID 7 and ID 9 were sold to test buyers and show as "Not listed".
+- GRC721 realm deployment height: `1668252`, tx `h5mz2FbDUFrwMC+4bRkh6YVZkIggI0TpD8tSNSVJOic=`.
+- 52 English lobster NFTs minted on-chain at IDs `1`–`52`; `TotalSupply()` returns `52`.
+- All 52 NFTs were listed at 1.5 GNOT each (`python scripts/list_all_721.py 1500000`).
+- Real end-to-end purchase: tx `MiSEwiBFEup489tfjFZ/WNWDdFhUJAIfOkNwdvM0jUA=` moved NFT #52 (Ocean Sovereign) to a test buyer; `OwnerOfString("52")` returns the buyer address, `TradeCount()` returns `1`.
+- Standard `NewToken` / `Transfer` events from `gno.land/p/nt/grc721/v0` are confirmed: the purchase tx is indexed by the Onyx GraphQL indexer with a `Transfer` event (`to` = buyer, `tokenId` = `52`), which is how Adena discovers wallet NFTs.
+- An earlier self-contained realm remains live at `.../clawbay` (supply `58`, 3 test trades) as a technical reference; the frontend uses the GRC721 realm above.
 
 ### Roadmap
 
@@ -66,7 +67,7 @@ Connect the Lobster Empire NFTs to the upcoming game as inventory assets, onboar
 | --- | --- | --- |
 | Gno.land 测试网可用部署 + 链接 | ✅ | 部署链接见上 |
 | 公开代码仓库 | ⬜ | 推送 `clawbay/` 到 GitHub 后填写 |
-| 真实 Gno 组件（realm / package） | ✅ | `contract/clawbay.gno` |
+| 真实 Gno 组件（realm / package） | ✅ | `contract721/clawbay721.gno`（标准 GRC721） |
 | README 说明项目与使用方式 | ✅ | `README.md` |
 | 演示视频 | ✅ 文件 / ⬜ 公网链接 | `docs/clawbay-demo.mp4`，上传后填 YouTube 链接 |
 | 简短项目描述 | ✅ | 上文 Short description |
@@ -107,7 +108,7 @@ git push -u origin main
 
 ## 7. 评分维度对应
 
-- **Technical quality (40%)**：自包含 realm、支付安全、测试覆盖、真实交易哈希。
+- **Technical quality (40%)**：标准 GRC721 realm（钱包可发现事件）、支付安全、测试覆盖、真实交易哈希。
 - **User appeal (20%)**：英文可爱视觉、拖拽上传、演示模式、响应式。
 - **Creativity (20%)**：面向所有游戏与创作者的开放市场 + 龙虾帝国精选系列 + 主页子页面集成。
 - **Docs & demo (20%)**：README、本文档、演示视频、截图、可复现脚本。

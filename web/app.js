@@ -116,13 +116,11 @@
   }
 
   function allItems() {
-    // Open marketplace: show every on-chain item minted by any creator,
-    // plus demo seeds and locally minted items. Only the six legacy
-    // Chinese-named genesis items (IDs 1-6) are hidden from the UI.
-    const isLegacy = (x) => /^([1-6])$/.test(String(x.id || "")) && x.source !== "local";
-    const chain = state.chainItems.filter((x) => !isLegacy(x))
-      .map((x) => Object.assign({}, x, { source: "chain" }));
-    const seed = SEED.filter((x) => !isLegacy(x)).map((x) => Object.assign({}, x, {
+    // Open marketplace: show every on-chain item minted by any creator
+    // (the GRC721 realm uses IDs 1-52), plus demo seeds and locally
+    // minted items. Nothing is filtered by ID.
+    const chain = state.chainItems.map((x) => Object.assign({}, x, { source: "chain" }));
+    const seed = SEED.map((x) => Object.assign({}, x, {
       source: "seed",
       owner: "",
       price: Number(x.price || 0),
@@ -161,7 +159,7 @@
           source: "chain"
         };
       });
-      badge.textContent = "● Live chain data · " + supply + " total items · " + state.chainItems.filter((x) => !/^([1-6])$/.test(String(x.id || ""))).length + " listed here";
+      badge.textContent = "● Live chain data · " + supply + " total items · " + state.chainItems.length + " listed here";
       badge.className = "data-badge live";
       updateStats();
       render();
