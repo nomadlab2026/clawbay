@@ -180,7 +180,11 @@ def main():
         attrs = f"Role:{role};Power:{rng.randint(3, 10)};Luck:{rng.randint(3, 10)}"
         description = f"A {rarity.lower()} lobster collectible from the Lobster Empire. Role: {role}."
         price = RARITY_PRICE[rarity]
-        uri = f"https://nomadlab.site/market/assets/lobsters/{image_name}"
+        # Public image URL used by the GRC721 TokenURI so wallets like Adena
+        # can render the artwork. Keep the share code: the static host requires
+        # it for direct asset requests.
+        uri = ("https://clawbay-market.app.workbuddy.host/assets/lobsters/"
+               f"{image_name}?sharecode=N7JC5AOXR5")
         # The GRC721 realm mints this collection at IDs 1-52. Keep seed IDs
         # aligned with the chain IDs so a Buy call always targets the right
         # NFT even when chain data is unavailable (local file:// preview).

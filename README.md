@@ -14,8 +14,8 @@ Anyone can upload an image to mint an NFT, browse the featured Lobster Empire co
 | --- | --- |
 | Hackathon | [Gnome Tavern Hackathon \| Gno.land (DoraHacks)](https://dorahacks.io/hackathon/gnome-tavern/build) |
 | Track | Default Track |
-| Live deployment | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721 |
-| On-chain path | `gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721` |
+| Live deployment | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2 |
+| On-chain path | `gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2` |
 | Network | Onyx testnet, chain id `onyx-1` |
 | Demo video | [`docs/clawbay-demo.mp4`](docs/clawbay-demo.mp4) |
 | Submission notes | [`docs/DORAHACKS_SUBMISSION.md`](docs/DORAHACKS_SUBMISSION.md) |
@@ -73,7 +73,12 @@ clawbay/
 │   ├── gnomod.toml
 │   └── filetests/
 │       └── z_0_market_filetest.gno
-├── contract721/              # Active standard GRC721 marketplace realm
+├── contract721/              # First GRC721 realm (legacy, older image URI)
+│   ├── clawbay721.gno
+│   ├── gnomod.toml
+│   └── filetests/
+│       └── z_0_grc721_market_filetest.gno
+├── contract721v2/            # Active GRC721 realm (public image URI)
 │   ├── clawbay721.gno
 │   ├── gnomod.toml
 │   └── filetests/
@@ -88,8 +93,10 @@ clawbay/
 │   ├── prepare_assets_premium.py  # Batch-process the 52 English cards
 │   ├── list_all.py           # Batch-listing script (legacy realm)
 │   ├── mint_all.py           # Batch-minting script (legacy realm)
-│   ├── mint_all_721.py       # Batch-minting script (GRC721 realm)
-│   ├── list_all_721.py       # Batch-listing script (GRC721 realm)
+│   ├── mint_all_721.py       # Batch-minting script (first GRC721 realm)
+│   ├── list_all_721.py       # Batch-listing script (first GRC721 realm)
+│   ├── mint_all_721v2.py     # Batch-minting script (active v2 realm)
+│   ├── list_all_721v2.py     # Batch-listing script (active v2 realm)
 │   ├── mint_list.json        # Metadata for the 52 items
 │   ├── deploy.sh             # Deployment and query commands
 │   └── record_demo.js        # Demo video recorder
@@ -129,17 +136,18 @@ bash scripts/deploy.sh
 After deployment, the package first enters the `gpao` approval queue. Once its status becomes `live`, it can be queried:
 
 ```bash
-gnokey query vm/qpkgmeta_json -data "gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721" -remote https://rpc.onyx.testnets.gno.land:443
+gnokey query vm/qpkgmeta_json -data "gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2" -remote https://rpc.onyx.testnets.gno.land:443
 ```
 
 Current deployment info:
 
-- GRC721 realm deployment height: `1668252`, tx `h5mz2FbDUFrwMC+4bRkh6YVZkIggI0TpD8tSNSVJOic=`
-- All 52 English lobster items are minted on the GRC721 realm at IDs `1`–`52`; `TotalSupply()` returns `52`. Batch-mint command: `python scripts/mint_all_721.py 0 52`
-- All 52 items were listed at 1.5 GNOT each (`python scripts/list_all_721.py 1500000`); a real end-to-end purchase moved NFT #52 to a test buyer at tx `MiSEwiBFEup489tfjFZ/WNWDdFhUJAIfOkNwdvM0jUA=`, and `TradeCount()` now returns `1`.
-- The realm emits standard `NewToken` / `Transfer` events from `gno.land/p/nt/grc721/v0`. The purchase transaction is indexed by the Onyx GraphQL indexer with a `Transfer` event (`to` = buyer, `tokenId` = `52`), which is how Adena discovers wallet NFTs.
+- Active GRC721 v2 realm deployment height: `1669734`, tx `ot37RITPEPBIvo08rzvs6zLrxmAjrv7mdywTJGA60kw=`
+- All 52 English lobster items are minted at IDs `1`–`52`; `TotalSupply()` returns `52`. Batch-mint command: `python scripts/mint_all_721v2.py 0 52`
+- All 52 items are listed at 1.5 GNOT each (`python scripts/list_all_721v2.py 1500000`). NFT #1 was transferred to a test wallet at tx `vBfLRO/p4eGiDMg2kWd8GkRGDw3cEqWE1OL/p7EhVQw=`.
+- **TokenURI uses a publicly hosted image URL** (`https://clawbay-market.app.workbuddy.host/assets/lobsters/L00N.jpg?sharecode=N7JC5AOXR5`), so Adena renders the artwork in the wallet NFT tab. Earlier realms had a `nomadlab.site` URI that was not yet deployed, which showed a grey placeholder.
+- The realm emits standard `NewToken` / `Transfer` events from `gno.land/p/nt/grc721/v0`; transfers are confirmed in the Onyx GraphQL indexer, which is how Adena discovers wallet NFTs.
 - Frontend seed IDs are aligned with the on-chain IDs (`1`–`52`), so purchases from a local `file://` preview also target the correct on-chain item. Listed items show a "Buy now" button.
-- The original self-contained realm remains deployed at `.../clawbay` for reference (supply `58`, 3 test trades), but the frontend and all new activity use the GRC721 realm above.
+- Earlier realms (`.../clawbay`, `.../clawbay721`) remain deployed for reference; the frontend and all new activity use the v2 realm above.
 
 ---
 
