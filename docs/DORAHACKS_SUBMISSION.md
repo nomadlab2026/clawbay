@@ -72,7 +72,23 @@ Connect the lobster NFTs to the upcoming Lobster Empire game as inventory assets
 
 ---
 
-## 5. 演示视频说明
+## 5. 发布公开仓库与视频（需本人 GitHub / YouTube 账号）
+
+```bash
+# 在 GitHub 网页端新建空仓库 clawbay（不要勾选 README / .gitignore / License），然后：
+cd clawbay
+git remote add origin https://github.com/<你的用户名>/clawbay.git
+git branch -M main
+git push -u origin main
+```
+
+把命令输出的仓库地址填入第 1 节的 `Public repository` 字段。
+
+视频：把 `docs/clawbay-demo.mp4` 上传到 YouTube（可设为不公开列表），把视频链接填入 `Demo video` 字段。
+
+---
+
+## 6. 演示视频说明
 
 文件：`docs/clawbay-demo.mp4`（约 2.1 MB，1280×800，H.264）
 
@@ -87,7 +103,7 @@ Connect the lobster NFTs to the upcoming Lobster Empire game as inventory assets
 
 ---
 
-## 6. 评分维度对应
+## 7. 评分维度对应
 
 - **Technical quality (40%)**：自包含 realm、支付安全、测试覆盖、真实交易哈希。
 - **User appeal (20%)**：可爱视觉、拖拽上传、演示模式、响应式。

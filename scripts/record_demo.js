@@ -42,7 +42,7 @@ const VIDEO_DIR = path.join(OUT, "_video");
     path.join(ROOT, "web", "assets", "lobsters", "L009.jpg")
   );
   await page.waitForTimeout(1000);
-  await page.locator("#mintName").fill("熔岩钳王· demonstration");
+  await page.locator("#mintName").fill("熔岩钳王·现场铸造");
   await page.locator("#mintDesc").fill("来自龙虾帝国的传说级藏品，由演示视频现场铸造。");
   await page.locator("#mintPrice").fill("0.8");
   await page.waitForTimeout(600);
