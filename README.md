@@ -45,7 +45,7 @@ Anyone can upload an image to mint an NFT, browse the featured Lobster Empire co
 - Responsive layout for mobile devices
 
 ### Artwork
-The featured collection uses 52 pre-cutout lobster PNGs from `龙虾图片/优选龙虾/去背景/`. It is only part of what the marketplace offers — other games and users can mint any collectible. All artwork and metadata are in English:
+The featured collection uses 52 pre-cutout lobster PNGs from the local curated-lobster source directory (configured as `SOURCE` in `scripts/prepare_assets_premium.py`). It is only part of what the marketplace offers — other games and users can mint any collectible. All artwork and metadata are in English:
 
 1. Reuse the existing transparent PNGs as-is, without altering the subject;
 2. Add a soft macaroon-gradient background, a rounded white card and a coral border;
