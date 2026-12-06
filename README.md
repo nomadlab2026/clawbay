@@ -1,8 +1,8 @@
 # 🦞 ClawBay
 
-**一个为「龙虾帝国」打造的可爱 NFT 交易市场，运行在 Gno.land Onyx 测试网。**
+**An open, cute NFT marketplace for games, creators and communities, running on the Gno.land Onyx testnet.**
 
-用户可以上传图片铸造 NFT、浏览精选龙虾藏品、交易游戏道具，并用 Adena 钱包在链上完成购买、上架、取消和转账。项目同时提供无钱包的「演示模式」，方便评委和访客快速体验完整流程。
+Anyone can upload an image to mint an NFT, browse the featured Lobster Empire collection, trade in-game items and digital collectibles, and use Adena to buy, list, cancel and transfer on chain. A no-wallet demo mode lets judges and visitors try the full flow. The UI is entirely in English and the site is designed to live at `nomadlab.site/market/`.
 
 > 项目名称不含 "Gno" 前缀，符合 Gnome Tavern Hackathon 的命名规则。
 
@@ -35,8 +35,9 @@
 - `TotalSupply()` / `TradeCount()` / `OwnerOf()` / `BalanceOf()` / `GetAllPiped()` — 只读查询
 - `Render(path)` — gnoweb 页面，部署链接打开即可看到藏品画廊
 
-### 前端（静态站点）
-- 可爱风格市场首页：轮播式英雄区、统计、分类筛选、搜索、排序
+### 前端（静态站点，全英文）
+- 可爱风格开放市场首页：英雄区、统计、分类筛选、搜索、排序
+- 支持任意创作者铸造的藏品；分类涵盖 Collectible / Game Item / Art / Avatar / Lobster Empire
 - 藏品详情弹窗：属性、持有者、价格、购买/上架/取消/转账
 - 创作工坊：拖拽上传图片、实时预览、链上铸造或本地演示
 - Adena 钱包连接：通过 `window.adena.AddEstablish` / `GetAccount` / `DoContract`
@@ -44,7 +45,7 @@
 - 移动端响应式布局
 
 ### 素材
-当前上架的是 `龙虾图片/优选龙虾/去背景/` 中的 52 张已去背龙虾图。全部素材与元数据均为英文，未上传的旧图片不再展示：
+精选系列来自 `龙虾图片/优选龙虾/去背景/` 中的 52 张已去背龙虾图，只是市场上架内容的一部分；其他游戏和用户可铸造任意藏品。全部素材与元数据均为英文：
 
 1. 直接使用已有的透明 PNG，不改动主体；
 2. 补上柔和的马卡龙渐变背景、圆角白底卡片和珊瑚色边框；
@@ -155,7 +156,7 @@ python -m http.server 8765 --directory web
 | --- | --- |
 | 技术质量 40% | 自包含 Gno realm、支付安全校验、filetest 覆盖、Adena 交易生命周期 |
 | 用户吸引力 20% | 可爱视觉、拖拽上传、无需钱包也能体验、移动端适配 |
-| 创意 20% | 龙虾帝国游戏资产 + 交易市场 + 游戏道具 NFT 的统一世界观 |
+| 创意 20% | 面向所有游戏与创作者的开放市场 + 龙虾帝国精选系列 + 游戏道具 NFT |
 | 文档与演示 20% | 本 README、提交说明、演示视频、截图、可复现脚本 |
 
 ---

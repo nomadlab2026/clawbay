@@ -38,8 +38,20 @@
 
   function priceGNOT(ugnot) {
     const n = Number(ugnot || 0);
-    if (!n) return "未上架";
-    return (n / 1_000_000).toLocaleString("zh-CN", { maximumFractionDigits: 3 }) + " GNOT";
+    if (!n) return "Not listed";
+    return (n / 1_000_000).toLocaleString("en-US", { maximumFractionDigits: 3 }) + " GNOT";
+  }
+
+  const CATEGORY_LABELS = {
+    "lobster": "Lobster Empire",
+    "game-item": "Game Item",
+    "collectible": "Collectible",
+    "art": "Art",
+    "avatar": "Avatar"
+  };
+  function categoryLabel(category) {
+    if (CATEGORY_LABELS[category]) return CATEGORY_LABELS[category];
+    return String(category || "Collectible").replace(/(^|-)\w/g, (c) => c.toUpperCase());
   }
 
   function toast(msg, type) {
@@ -62,12 +74,12 @@
     const url = CFG.RPC + "/abci_query?path=vm%2Fqeval&data=" +
       encodeURIComponent(toBase64(expr));
     const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error("RPC 请求失败 " + res.status);
+    if (!res.ok) throw new Error("RPC request failed " + res.status);
     const json = await res.json();
     const response = json.result && json.result.response;
     const base = (response && (response.ResponseBase || response)) || {};
-    if (base.Error) throw new Error("链上查询失败");
-    if (!base.Data) throw new Error("链上返回为空");
+    if (base.Error) throw new Error("Chain query failed");
+    if (!base.Data) throw new Error("Empty chain response");
     const bytes = Uint8Array.from(atob(base.Data), (c) => c.charCodeAt(0));
     return new TextDecoder("utf-8").decode(bytes);
   }
@@ -104,15 +116,13 @@
   }
 
   function allItems() {
-    // Only show the freshly uploaded English lobster collection. Older
-    // Chinese-named seed items remain on chain but are hidden from the UI.
-    const inCollection = (x) => {
-      const m = /lobsters\/L(\d{3})\.jpg/.exec(x.image || "");
-      return !!m && Number(m[1]) >= 1 && Number(m[1]) <= 52;
-    };
-    const chain = state.chainItems.filter(inCollection)
+    // Open marketplace: show every on-chain item minted by any creator,
+    // plus demo seeds and locally minted items. Only the six legacy
+    // Chinese-named genesis items (IDs 1-6) are hidden from the UI.
+    const isLegacy = (x) => /^([1-6])$/.test(String(x.id || "")) && x.source !== "local";
+    const chain = state.chainItems.filter((x) => !isLegacy(x))
       .map((x) => Object.assign({}, x, { source: "chain" }));
-    const seed = SEED.filter(inCollection).map((x) => Object.assign({}, x, {
+    const seed = SEED.filter((x) => !isLegacy(x)).map((x) => Object.assign({}, x, {
       source: "seed",
       owner: "",
       price: Number(x.price || 0),
@@ -151,26 +161,26 @@
           source: "chain"
         };
       });
-      badge.textContent = "● 链上实时数据 · " + supply + " 件藏品 · " + state.chainItems.length + " 件本系列";
+      badge.textContent = "● Live chain data · " + supply + " total items · " + state.chainItems.filter((x) => !/^([1-6])$/.test(String(x.id || ""))).length + " listed here";
       badge.className = "data-badge live";
       updateStats();
       render();
-      if (!silent) toast("已同步链上数据", "success");
+      if (!silent) toast("Chain data synced", "success");
     } catch (e) {
-      badge.textContent = "● 演示数据（链上查询暂不可用）";
+      badge.textContent = "● Demo data (chain query unavailable)";
       badge.className = "data-badge demo";
       updateStats();
       render();
-      if (!silent) toast("链上查询失败，已切换到演示数据", "error");
+      if (!silent) toast("Chain query failed, switched to demo data", "error");
     }
   }
 
   async function callContract(func, args, send) {
-    if (!state.account || !state.account.address) throw new Error("请先连接 Adena 钱包");
+    if (!state.account || !state.account.address) throw new Error("Please connect your Adena wallet");
     if (state.account.chainId && state.account.chainId !== CFG.CHAIN_ID) {
-      throw new Error("钱包网络是 " + state.account.chainId + "，请切换到 " + CFG.CHAIN_ID);
+      throw new Error("Wallet network is " + state.account.chainId + ", please switch to " + CFG.CHAIN_ID);
     }
-    if (!window.adena || !window.adena.DoContract) throw new Error("当前 Adena 版本不支持合约调用");
+    if (!window.adena || !window.adena.DoContract) throw new Error("This Adena version does not support contract calls");
     const message = {
       type: "/vm.m_call",
       value: {
@@ -182,7 +192,7 @@
       }
     };
     const res = await window.adena.DoContract({ messages: [message] });
-    if (!res || res.status !== "success") throw new Error((res && res.message) || "交易被拒绝或失败");
+    if (!res || res.status !== "success") throw new Error((res && res.message) || "Transaction rejected or failed");
     return res;
   }
 
@@ -199,7 +209,7 @@
   function txMessage(res, fallback) {
     const h = txHash(res);
     if (!h) return fallback;
-    return fallback + ' <a href="' + CFG.EXPLORER + encodeURIComponent(h) + '" target="_blank" rel="noopener">查看交易 ↗</a>';
+    return fallback + ' <a href="' + CFG.EXPLORER + encodeURIComponent(h) + '" target="_blank" rel="noopener">View transaction ↗</a>';
   }
 
   function extractId(res) {
@@ -223,7 +233,7 @@
 
   async function connectWallet() {
     if (!window.adena) {
-      toast("未检测到 Adena 钱包，正在打开安装包页面", "error");
+      toast("Adena wallet not detected, opening install page", "error");
       window.open(CFG.ADENA_URL, "_blank", "noopener,noreferrer");
       return;
     }
@@ -231,14 +241,14 @@
       if (window.adena.AddEstablish) await window.adena.AddEstablish("ClawBay");
       const res = await window.adena.GetAccount();
       if (!res || res.status !== "success" || !res.data || !res.data.address) {
-        throw new Error((res && res.message) || "未获取到钱包账户");
+        throw new Error((res && res.message) || "No wallet account found");
       }
       state.account = res.data;
       updateWalletUI();
-      toast("钱包已连接：" + shortAddr(state.account.address), "success");
+      toast("Wallet connected: " + shortAddr(state.account.address), "success");
       render();
     } catch (e) {
-      toast(e.message || "连接钱包失败", "error");
+      toast(e.message || "Failed to connect wallet", "error");
     }
   }
 
@@ -248,7 +258,7 @@
       btn.textContent = "🦞 " + shortAddr(state.account.address);
       btn.classList.add("connected");
     } else {
-      btn.textContent = "连接 Adena";
+      btn.textContent = "Connect Adena";
       btn.classList.remove("connected");
     }
   }
@@ -257,10 +267,7 @@
 
   function updateStats() {
     $("#statSupply").textContent = allItems().length;
-    $("#statChain").textContent = state.chainItems.filter((x) => {
-      const m = /lobsters\/L(\d{3})\.jpg/.exec(x.image || "");
-      return !!m && Number(m[1]) >= 1 && Number(m[1]) <= 52;
-    }).length;
+    $("#statChain").textContent = state.chainItems.filter((x) => !/^([1-6])$/.test(String(x.id || ""))).length;
     $("#statTrades").textContent = state.trades;
   }
 
@@ -292,19 +299,19 @@
   }
 
   function cardHTML(item) {
-    const badge = item.source === "chain" ? "⛓️ 链上" :
-      item.source === "local" ? "💾 本地" : "🎨 精选";
+    const badge = item.source === "chain" ? "⛓️ On-chain" :
+      item.source === "local" ? "💾 Local" : "🎨 Featured";
     const badgeClass = item.source === "chain" ? "onchain" : "local";
     const price = Number(item.price || 0);
     const action = price > 0 && !isMine(item)
-      ? '<button class="buy-btn" data-buy="' + esc(item.id) + '">立即购买</button>'
-      : '<span class="sub">' + (isMine(item) ? "你持有" : "暂未上架") + '</span>';
+      ? '<button class="buy-btn" data-buy="' + esc(item.id) + '">Buy now</button>'
+      : '<span class="sub">' + (isMine(item) ? "You own" : "Not listed") + '</span>';
     return '<article class="nft-card" data-id="' + esc(item.id) + '">' +
       '<div class="thumb"><img src="' + esc(item.thumb || item.image) + '" alt="' + esc(item.name) + '" loading="lazy" />' +
       '<span class="rarity-badge" data-r="' + esc(item.rarity) + '">' + esc(item.rarity) + '</span>' +
       '<span class="chain-badge ' + badgeClass + '">' + badge + '</span></div>' +
       '<div class="card-body"><h3>' + esc(item.name) + '</h3>' +
-      '<div class="sub">' + esc(item.category === "game-item" ? "游戏道具" : "龙虾角色") + ' · ' + esc(item.attributes || "—") + '</div>' +
+      '<div class="sub">' + esc(categoryLabel(item.category)) + ' · ' + esc(item.attributes || "—") + '</div>' +
       '<div class="price"><b>' + priceGNOT(price) + '</b>' + action + '</div></div></article>';
   }
 
@@ -315,7 +322,7 @@
 
     let mine = allItems().filter((x) => x.source === "local" || isMine(x));
     $("#mineGrid").innerHTML = mine.length ? mine.map(cardHTML).join("") :
-      '<div class="empty-state">还没有藏品，去创作一个吧 ✨</div>';
+      '<div class="empty-state">No items yet. Create one! ✨</div>';
     updateStats();
   }
 
@@ -334,31 +341,31 @@
     $("#detailImage").src = item.image;
     $("#detailRarity").textContent = item.rarity;
     $("#detailTitle").textContent = item.name;
-    $("#detailDesc").textContent = item.description || "这只龙虾还没有故事。";
+    $("#detailDesc").textContent = item.description || "No description yet.";
     $("#detailId").textContent = "#" + item.id;
-    $("#detailCategory").textContent = item.category === "game-item" ? "游戏道具" : "龙虾角色";
+    $("#detailCategory").textContent = categoryLabel(item.category);
     $("#detailAttrs").textContent = item.attributes || "—";
     $("#detailOwner").textContent = shortAddr(item.owner);
     $("#detailPrice").textContent = priceGNOT(item.price);
     $("#txHint").innerHTML = item.source === "chain"
-      ? "链上合约：" + esc(CFG.REALM)
-      : "本地演示藏品，数据保存在当前浏览器。";
+      ? "Contract: " + esc(CFG.REALM)
+      : "Local demo item, saved in this browser.";
 
     const mine = isMine(item) || item.source === "local";
     const price = Number(item.price || 0);
     let html = "";
     if (price > 0 && !mine) {
-      html += '<button class="btn btn-primary" data-action="buy">💳 购买 · ' + priceGNOT(price) + '</button>';
+      html += '<button class="btn btn-primary" data-action="buy">💳 Buy · ' + priceGNOT(price) + '</button>';
     }
     if (mine) {
-      html += '<input id="listPrice" type="number" min="0.1" step="0.1" placeholder="价格 GNOT" />';
-      html += '<button class="btn btn-primary" data-action="list">🏷️ 上架 / 改价</button>';
-      if (price > 0) html += '<button class="btn btn-ghost" data-action="cancel">🚫 取消上架</button>';
-      html += '<input id="transferTo" placeholder="g1… 地址" />';
-      html += '<button class="btn btn-ghost" data-action="transfer">🔁 转账</button>';
+      html += '<input id="listPrice" type="number" min="0.1" step="0.1" placeholder="Price GNOT" />';
+      html += '<button class="btn btn-primary" data-action="list">🏷️ List / Update price</button>';
+      if (price > 0) html += '<button class="btn btn-ghost" data-action="cancel">🚫 Cancel listing</button>';
+      html += '<input id="transferTo" placeholder="g1… address" />';
+      html += '<button class="btn btn-ghost" data-action="transfer">🔁 Transfer</button>';
     }
     if (!state.account || !state.account.address) {
-      html += '<button class="btn btn-ghost" data-action="connect">🦊 连接钱包</button>';
+      html += '<button class="btn btn-ghost" data-action="connect">🦊 Connect wallet</button>';
     }
     $("#detailActions").innerHTML = html;
     $("#detailModal").hidden = false;
@@ -373,46 +380,46 @@
 
   async function doBuy(item) {
     const price = Number(item.price || 0);
-    if (!price) return toast("该藏品未上架", "error");
-    if (!state.account || !state.account.address) return toast("请先连接 Adena 钱包", "error");
-    if (isMine(item)) return toast("不能购买自己的藏品", "error");
+    if (!price) return toast("This item is not listed", "error");
+    if (!state.account || !state.account.address) return toast("Please connect your Adena wallet", "error");
+    if (isMine(item)) return toast("You cannot buy your own item", "error");
     try {
       if (item.source === "local") {
         item.owner = state.account.address;
         item.price = 0;
         saveLocal();
-        toast("演示购买成功！藏品已转移给你", "success");
+        toast("Demo purchase successful! Item transferred to you", "success");
         closeDetail(); render(); return;
       }
       const res = await callContract("Buy", [item.id], price + "ugnot");
-      toast("购买成功，交易已提交", "success");
-      $("#txHint").innerHTML = txMessage(res, "交易已提交，等待链上确认。");
+      toast("Purchase successful, transaction submitted", "success");
+      $("#txHint").innerHTML = txMessage(res, "Transaction submitted, awaiting chain confirmation.");
       await loadChain(true);
       closeDetail();
     } catch (e) {
-      toast(e.message || "购买失败", "error");
+      toast(e.message || "Purchase failed", "error");
     }
   }
 
   async function doList(item) {
     const input = $("#listPrice");
     const value = Number(input && input.value);
-    if (!(value > 0)) return toast("请输入有效价格", "error");
+    if (!(value > 0)) return toast("Please enter a valid price", "error");
     const ugnot = Math.round(value * 1_000_000);
     try {
       if (item.source === "local") {
         item.price = ugnot;
         saveLocal();
-        toast("演示上架成功", "success");
+        toast("Demo listing successful", "success");
         closeDetail(); render(); return;
       }
       const res = await callContract("ListForSale", [item.id, String(ugnot)]);
-      toast("上架成功", "success");
-      $("#txHint").innerHTML = txMessage(res, "上架交易已提交。");
+      toast("Listed successfully", "success");
+      $("#txHint").innerHTML = txMessage(res, "Listing transaction submitted.");
       await loadChain(true);
       closeDetail();
     } catch (e) {
-      toast(e.message || "上架失败", "error");
+      toast(e.message || "Listing failed", "error");
     }
   }
 
@@ -421,45 +428,45 @@
       if (item.source === "local") {
         item.price = 0;
         saveLocal();
-        toast("已取消上架", "success");
+        toast("Listing cancelled", "success");
         closeDetail(); render(); return;
       }
       const res = await callContract("CancelSale", [item.id]);
-      toast("已取消上架", "success");
-      $("#txHint").innerHTML = txMessage(res, "取消交易已提交。");
+      toast("Listing cancelled", "success");
+      $("#txHint").innerHTML = txMessage(res, "Cancellation transaction submitted.");
       await loadChain(true);
       closeDetail();
     } catch (e) {
-      toast(e.message || "取消失败", "error");
+      toast(e.message || "Cancellation failed", "error");
     }
   }
 
   async function doTransfer(item) {
     const input = $("#transferTo");
     const to = (input && input.value || "").trim();
-    if (!/^g1[a-z0-9]{38,50}$/.test(to)) return toast("请输入有效的 Gno 地址（g1 开头）", "error");
+    if (!/^g1[a-z0-9]{38,50}$/.test(to)) return toast("Please enter a valid Gno address (starts with g1)", "error");
     try {
       if (item.source === "local") {
         item.owner = to;
         item.price = 0;
         saveLocal();
-        toast("演示转账成功", "success");
+        toast("Demo transfer successful", "success");
         closeDetail(); render(); return;
       }
       const res = await callContract("Transfer", [item.id, to]);
-      toast("转账成功", "success");
-      $("#txHint").innerHTML = txMessage(res, "转账交易已提交。");
+      toast("Transfer successful", "success");
+      $("#txHint").innerHTML = txMessage(res, "Transfer transaction submitted.");
       await loadChain(true);
       closeDetail();
     } catch (e) {
-      toast(e.message || "转账失败", "error");
+      toast(e.message || "Transfer failed", "error");
     }
   }
 
   async function doMint(e) {
     e.preventDefault();
     const name = $("#mintName").value.trim();
-    if (!name) return toast("请填写藏品名称", "error");
+    if (!name) return toast("Please enter an item name", "error");
     const demo = $("#demoMode").checked;
     const desc = $("#mintDesc").value.trim();
     const category = $("#mintCategory").value;
@@ -474,12 +481,12 @@
       state.localItems.unshift({
         id: id, name: name, description: desc,
         image: image, thumb: image, category: category, rarity: rarity,
-        attributes: attrs, creator: state.account ? state.account.address : "本地创作",
-        owner: state.account ? state.account.address : "本地创作",
+        attributes: attrs, creator: state.account ? state.account.address : "Local creator",
+        owner: state.account ? state.account.address : "Local creator",
         price: ugnot, source: "local", createdAt: Date.now()
       });
       saveLocal();
-      toast("🎉 铸造成功！藏品已保存到本地", "success");
+      toast("🎉 Minted! Item saved locally", "success");
       switchView("market");
       render();
       return;
@@ -487,18 +494,18 @@
 
     const uri = $("#mintUri").value.trim();
     if (!/^(https?:\/\/|ipfs:\/\/)/i.test(uri)) {
-      return toast("链上铸造需要填写 https:// 或 ipfs:// 图片地址，或开启演示模式", "error");
+      return toast("On-chain minting requires an https:// or ipfs:// image URL, or enable demo mode", "error");
     }
-    if (!state.account) return toast("请先连接 Adena 钱包", "error");
+    if (!state.account) return toast("Please connect your Adena wallet", "error");
     try {
-      const res = await callContract("Mint", [name, desc, uri, category, rarity, attrs || "无"]);
+      const res = await callContract("Mint", [name, desc, uri, category, rarity, attrs || "none"]);
       const id = extractId(res);
       if (id && ugnot > 0) await callContract("ListForSale", [id, String(ugnot)]);
-      toast("🎉 铸造成功，交易已提交", "success");
+      toast("🎉 Minted! Transaction submitted", "success");
       await loadChain(true);
       switchView("market");
     } catch (e) {
-      toast(e.message || "铸造失败", "error");
+      toast(e.message || "Minting failed", "error");
     }
   }
 
@@ -572,8 +579,8 @@
     $("#mintForm").addEventListener("submit", doMint);
     $("#demoMode").addEventListener("change", (e) => {
       $("#ipfsHint").textContent = e.target.checked
-        ? "💡 演示模式：图片保存在浏览器本地，无需钱包即可体验完整流程。"
-        : "💡 链上模式：请连接 Adena 钱包，并填写图片的 https:// 或 ipfs:// 地址。";
+        ? "💡 Demo mode: images stay in your browser. No wallet needed."
+        : "💡 On-chain mode: connect Adena and provide an https:// or ipfs:// image URL.";
     });
 
     if (window.adena && window.adena.On) {
@@ -595,7 +602,7 @@
   }
 
   function handleFile(file) {
-    if (file.type.indexOf("image/") !== 0) return toast("请选择图片文件", "error");
+    if (file.type.indexOf("image/") !== 0) return toast("Please select an image file", "error");
     const reader = new FileReader();
     reader.onload = () => {
       state.uploadDataUrl = reader.result;
@@ -605,7 +612,7 @@
       if (!$("#mintName").value.trim()) {
         $("#mintName").value = file.name.replace(/\.[^.]+$/, "").slice(0, 40);
       }
-      toast("图片已载入预览", "success");
+      toast("Image loaded for preview", "success");
     };
     reader.readAsDataURL(file);
   }

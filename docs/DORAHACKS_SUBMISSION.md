@@ -12,7 +12,7 @@
 | --- | --- |
 | Project name | **ClawBay** |
 | Logo | `web/assets/lobsters/L001_thumb.jpg`（英文藏品 Coral Sentinel） |
-| One-line description | A cute NFT marketplace for the Lobster Empire game universe, live on Gno.land testnet. |
+| One-line description | An open, cute NFT marketplace for games, creators and communities, live on Gno.land testnet. |
 | Tags | `Crypto / Web3`, `GameFi`, `NFT`, `Gno.land` |
 | Public repository | `<把本地 clawbay 仓库推送到 GitHub 后粘贴链接>` |
 | Deployment link | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay |
@@ -25,7 +25,7 @@
 
 ## 2. Short description（英文，可直接粘贴）
 
-**ClawBay** is a cute NFT marketplace for the **Lobster Empire** game universe. Builders can upload an image and mint an NFT, trade lobster collectibles and in-game item NFTs, and settle every listing and purchase on the **Gno.land Onyx testnet** with ugnot. A self-contained Gno realm handles minting, listings, payments and transfers, while a responsive static frontend connects to Adena and reads live chain state through `vm/qeval`. A no-wallet demo mode lets anyone try the full flow.
+**ClawBay** is an open, cute NFT marketplace for **games, creators and communities** on the **Gno.land Onyx testnet**. Anyone can upload an image and mint an NFT, trade in-game items, digital art and collectibles, and settle every listing and purchase with ugnot. A self-contained Gno realm handles minting, listings, payments and transfers, while a fully English, responsive static frontend connects to Adena and reads live chain state through `vm/qeval`. A no-wallet demo mode lets anyone try the full flow. A featured Lobster Empire collection of 52 items showcases how a game can issue its own assets.
 
 ---
 
@@ -33,13 +33,13 @@
 
 ### What problem does it solve?
 
-Game communities need a simple, playful place to turn characters and item art into verifiable on-chain assets. Most NFT marketplaces are heavy, formal and expensive to use. ClawBay makes the experience friendly: pick a lobster, upload your own art, list it, and trade it with testnet GNOT.
+Game communities, creators and fan communities need a simple, playful place to turn characters, items and art into verifiable on-chain assets. Most NFT marketplaces are heavy, formal and expensive to use. ClawBay makes the experience friendly: upload your own art, choose a category, list it, and trade it with testnet GNOT — whether you are a game studio issuing items or an individual creator selling art.
 
 ### What did we build?
 
 - **A real Gno realm** (`gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay`) implementing GRC721-style ownership plus a marketplace: `Mint`, `ListForSale`, `CancelSale`, `Buy`, `Transfer`, `Withdraw`, and read-only queries. `Buy` validates direct user calls and exact `ugnot` payments via `unsafe.OriginSend()`, then pays the seller with the realm banker.
 - **A curated Lobster Empire collection**: 52 pre-cutout lobster illustrations were framed on pastel cards with English names and rarity tiers, exported as web-ready images, and minted on-chain with English metadata.
-- **A static cute-style frontend** that works as a subpage of `nomadlab.site`. It supports browsing, filtering, search, sorting, item detail, Adena wallet connection, on-chain minting and trading, plus a local demo mode for visitors without a wallet.
+- **A fully English, cute-style frontend** that works as a subpage of `nomadlab.site`. It is open to any creator: categories include Collectible, Game Item, Art, Avatar and Lobster Empire. It supports browsing, filtering, search, sorting, item detail, Adena wallet connection, on-chain minting and trading, plus a local demo mode for visitors without a wallet.
 - **Tests and reproducible scripts**: `gno test` filetests cover the full trade lifecycle; Python script regenerates the assets; Playwright script records the demo video.
 
 ### How is Gno.land used?
@@ -55,7 +55,7 @@ The marketplace logic is written in Gno and deployed on Onyx testnet. The fronte
 
 ### Roadmap
 
-Connect the lobster NFTs to the upcoming Lobster Empire game as inventory assets, add IPFS pinning configuration in the UI, and move to mainnet after testnet validation.
+Connect the Lobster Empire NFTs to the upcoming game as inventory assets, onboard more game studios and creators, add IPFS pinning configuration in the UI, and move to mainnet after testnet validation.
 
 ---
 
@@ -107,6 +107,6 @@ git push -u origin main
 ## 7. 评分维度对应
 
 - **Technical quality (40%)**：自包含 realm、支付安全、测试覆盖、真实交易哈希。
-- **User appeal (20%)**：可爱视觉、拖拽上传、演示模式、响应式。
-- **Creativity (20%)**：龙虾帝国世界观 + 游戏道具 NFT + 主页子页面集成。
+- **User appeal (20%)**：英文可爱视觉、拖拽上传、演示模式、响应式。
+- **Creativity (20%)**：面向所有游戏与创作者的开放市场 + 龙虾帝国精选系列 + 主页子页面集成。
 - **Docs & demo (20%)**：README、本文档、演示视频、截图、可复现脚本。
