@@ -14,12 +14,13 @@ Anyone can upload an image to mint an NFT, browse the featured Lobster Empire co
 | --- | --- |
 | Hackathon | [Gnome Tavern Hackathon \| Gno.land (DoraHacks)](https://dorahacks.io/hackathon/gnome-tavern/build) |
 | Track | Default Track |
+| Marketplace app | https://nomadlab.site/market/ (live subpage) |
 | Live deployment | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2 |
 | On-chain path | `gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2` |
 | Network | Onyx testnet, chain id `onyx-1` |
 | Demo video | [`docs/clawbay-demo.mp4`](docs/clawbay-demo.mp4) |
 | Submission notes | [`docs/DORAHACKS_SUBMISSION.md`](docs/DORAHACKS_SUBMISSION.md) |
-| Homepage integration | Deployed as a subpage at `nomadlab.site/market/`; all assets use relative paths |
+| Homepage integration | Live at `https://nomadlab.site/market/`; linked from the homepage's Blockchain eco card, NFT project card, Blockchain module and footer |
 
 ---
 
@@ -158,7 +159,7 @@ python -m http.server 8765 --directory web
 # Open http://127.0.0.1:8765/
 ```
 
-To deploy under `nomadlab.site`, upload the contents of `web/` to the `market/` directory. All images, styles and scripts use relative paths.
+The market is deployed at https://nomadlab.site/market/ as a subpage of nomadlab.site. To redeploy, upload the contents of `web/` to the `market/` directory of the static host. All images, styles and scripts use relative paths; the homepage links to it from the Blockchain eco card, the NFT project card, the Blockchain module and the footer.
 
 ---
 

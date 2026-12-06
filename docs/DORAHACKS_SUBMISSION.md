@@ -15,7 +15,8 @@
 | One-line description | An open, cute NFT marketplace for games, creators and communities, live on Gno.land testnet. |
 | Tags | `Crypto / Web3`, `GameFi`, `NFT`, `Gno.land` |
 | Public repository | `<把本地 clawbay 仓库推送到 GitHub 后粘贴链接>` |
-| Deployment link | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2 |
+| Deployment link | https://nomadlab.site/market/ |
+| On-chain realm | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2 |
 | Demo video | `<上传 docs/clawbay-demo.mp4 到 YouTube 后粘贴链接>` |
 | README | [仓库根目录 README.md](../README.md) |
 
@@ -39,7 +40,7 @@ Game communities, creators and fan communities need a simple, playful place to t
 
 - **A real Gno realm** (`gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2`) built on the standard `gno.land/p/nt/grc721/v0` package, implementing wallet-discoverable GRC721 ownership plus a marketplace: `Mint`, `ListForSale`, `CancelSale`, `Buy`, `Transfer`, `Withdraw`, and read-only queries. `Buy` validates direct user calls and exact `ugnot` payments via `unsafe.OriginSend()`, then pays the seller with the realm banker and moves the NFT with the standard ledger so Adena indexes the transfer.
 - **A curated Lobster Empire collection**: 52 pre-cutout lobster illustrations were framed on pastel cards with English names and rarity tiers, exported as web-ready images, and minted on-chain with English metadata.
-- **A fully English, cute-style frontend** that works as a subpage of `nomadlab.site`. It is open to any creator: categories include Collectible, Game Item, Art, Avatar and Lobster Empire. It supports browsing, filtering, search, sorting, item detail, Adena wallet connection, on-chain minting and trading, plus a local demo mode for visitors without a wallet.
+- **A fully English, cute-style frontend** deployed as a live subpage at `https://nomadlab.site/market/` and linked from the homepage's Blockchain eco card, NFT project card, Blockchain module and footer. It is open to any creator: categories include Collectible, Game Item, Art, Avatar and Lobster Empire. It supports browsing, filtering, search, sorting, item detail, Adena wallet connection, on-chain minting and trading, plus a local demo mode for visitors without a wallet.
 - **Tests and reproducible scripts**: `gno test` filetests cover the full trade lifecycle; Python script regenerates the assets; Playwright script records the demo video.
 
 ### How is Gno.land used?
