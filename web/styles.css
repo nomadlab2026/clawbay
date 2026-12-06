@@ -154,10 +154,10 @@ main { max-width: 1240px; margin: 0 auto; padding: 26px 24px 80px; }
 .nft-card .thumb { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--peach); }
 .nft-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rarity-badge { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,.94); border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 900; box-shadow: 0 3px 10px rgba(0,0,0,.08); }
-.rarity-badge[data-r="普通"] { color: #66877a; }
-.rarity-badge[data-r="稀有"] { color: #3989c7; }
-.rarity-badge[data-r="史诗"] { color: #9257cc; }
-.rarity-badge[data-r="传说"] { color: #d78a22; }
+.rarity-badge[data-r="Common"] { color: #66877a; }
+.rarity-badge[data-r="Rare"] { color: #3989c7; }
+.rarity-badge[data-r="Epic"] { color: #9257cc; }
+.rarity-badge[data-r="Legendary"] { color: #d78a22; }
 .chain-badge { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,.94); border-radius: 999px; padding: 6px 9px; font-size: 10px; font-weight: 800; }
 .chain-badge.onchain { color: #2f6b4c; }
 .chain-badge.local { color: #9a6a20; }

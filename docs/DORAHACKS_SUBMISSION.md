@@ -11,7 +11,7 @@
 | 字段 | 建议填写内容 |
 | --- | --- |
 | Project name | **ClawBay** |
-| Logo | `web/assets/lobsters/L001_thumb.jpg`（或用首页截图裁切） |
+| Logo | `web/assets/lobsters/L001_thumb.jpg`（英文藏品 Coral Sentinel） |
 | One-line description | A cute NFT marketplace for the Lobster Empire game universe, live on Gno.land testnet. |
 | Tags | `Crypto / Web3`, `GameFi`, `NFT`, `Gno.land` |
 | Public repository | `<把本地 clawbay 仓库推送到 GitHub 后粘贴链接>` |
@@ -38,7 +38,7 @@ Game communities need a simple, playful place to turn characters and item art in
 ### What did we build?
 
 - **A real Gno realm** (`gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay`) implementing GRC721-style ownership plus a marketplace: `Mint`, `ListForSale`, `CancelSale`, `Buy`, `Transfer`, `Withdraw`, and read-only queries. `Buy` validates direct user calls and exact `ugnot` payments via `unsafe.OriginSend()`, then pays the seller with the realm banker.
-- **A curated Lobster Empire collection**: 24 original lobster illustrations were de-checkerboarded, framed on pastel cards, tagged with rarity and names, and exported as web-ready images. Six of them are seeded on-chain at deployment.
+- **A curated Lobster Empire collection**: 52 pre-cutout lobster illustrations were framed on pastel cards with English names and rarity tiers, exported as web-ready images, and minted on-chain with English metadata.
 - **A static cute-style frontend** that works as a subpage of `nomadlab.site`. It supports browsing, filtering, search, sorting, item detail, Adena wallet connection, on-chain minting and trading, plus a local demo mode for visitors without a wallet.
 - **Tests and reproducible scripts**: `gno test` filetests cover the full trade lifecycle; Python script regenerates the assets; Playwright script records the demo video.
 
@@ -50,7 +50,8 @@ The marketplace logic is written in Gno and deployed on Onyx testnet. The fronte
 
 - Deployment height: `1665837`, tx `W3tOC4iEYmq1m1nfvtPActEeqquWF0hgdYkH0rymZ4g=`
 - Real purchase tx: `v4RVxEi2J6fhlPRIaZuIJwZ0orANoHYDZ4xfl9sgzaQ=`
-- `TradeCount()` returns `1`, `OwnerOf("1")` returns the buyer address.
+- 52 English lobster NFTs minted on-chain; `TotalSupply()` returns `58` (6 initial + 52 new).
+- `TradeCount()` returns `1`, `OwnerOf("7")` and `OwnerOf("58")` both return the collection address.
 
 ### Roadmap
 
@@ -93,7 +94,7 @@ git push -u origin main
 文件：`docs/clawbay-demo.mp4`（约 2.1 MB，1280×800，H.264）
 
 视频依次展示：
-1. 首页与链上实时统计（6 件链上藏品、1 次真实成交）；
+1. 首页与链上实时统计（52 件英文龙虾藏品、1 次真实成交）；
 2. 海湾集市筛选与藏品详情弹窗；
 3. 创作工坊上传图片、填写信息并铸造演示 NFT；
 4. 新藏品出现在市场并可查看详情；

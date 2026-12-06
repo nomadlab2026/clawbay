@@ -104,8 +104,15 @@
   }
 
   function allItems() {
-    const chain = state.chainItems.map((x) => Object.assign({}, x, { source: "chain" }));
-    const seed = SEED.map((x) => Object.assign({}, x, {
+    // Only show the freshly uploaded English lobster collection. Older
+    // Chinese-named seed items remain on chain but are hidden from the UI.
+    const inCollection = (x) => {
+      const m = /lobsters\/L(\d{3})\.jpg/.exec(x.image || "");
+      return !!m && Number(m[1]) >= 1 && Number(m[1]) <= 52;
+    };
+    const chain = state.chainItems.filter(inCollection)
+      .map((x) => Object.assign({}, x, { source: "chain" }));
+    const seed = SEED.filter(inCollection).map((x) => Object.assign({}, x, {
       source: "seed",
       owner: "",
       price: Number(x.price || 0),
@@ -135,7 +142,7 @@
           description: f[2] || "",
           image: resolveImage(f[3]),
           category: f[4] || "lobster",
-          rarity: f[5] || "普通",
+          rarity: f[5] || "Common",
           attributes: f[6] || "—",
           creator: f[7] || "",
           owner: f[8] || "",
@@ -144,7 +151,7 @@
           source: "chain"
         };
       });
-      badge.textContent = "● 链上实时数据 · " + supply + " 件藏品";
+      badge.textContent = "● 链上实时数据 · " + supply + " 件藏品 · " + state.chainItems.length + " 件本系列";
       badge.className = "data-badge live";
       updateStats();
       render();
@@ -250,7 +257,10 @@
 
   function updateStats() {
     $("#statSupply").textContent = allItems().length;
-    $("#statChain").textContent = state.chainItems.length;
+    $("#statChain").textContent = state.chainItems.filter((x) => {
+      const m = /lobsters\/L(\d{3})\.jpg/.exec(x.image || "");
+      return !!m && Number(m[1]) >= 1 && Number(m[1]) <= 52;
+    }).length;
     $("#statTrades").textContent = state.trades;
   }
 
@@ -271,7 +281,7 @@
       items = items.filter((x) =>
         [x.name, x.description, x.rarity, x.attributes, x.category].join(" ").toLowerCase().indexOf(q) >= 0);
     }
-    const rarityRank = { "传说": 4, "史诗": 3, "稀有": 2, "普通": 1 };
+    const rarityRank = { "Legendary": 4, "Epic": 3, "Rare": 2, "Common": 1 };
     items.sort((a, b) => {
       if (state.sort === "priceAsc") return (a.price || 0) - (b.price || 0);
       if (state.sort === "priceDesc") return (b.price || 0) - (a.price || 0);

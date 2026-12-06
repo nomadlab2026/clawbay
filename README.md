@@ -44,16 +44,18 @@
 - 移动端响应式布局
 
 ### 素材
-`龙虾图片/` 中的 24 只龙虾经过以下处理生成展示图：
-1. 自动识别并移除原图中烘焙的灰白棋盘格背景；
+当前上架的是 `龙虾图片/优选龙虾/去背景/` 中的 52 张已去背龙虾图。全部素材与元数据均为英文，未上传的旧图片不再展示：
+
+1. 直接使用已有的透明 PNG，不改动主体；
 2. 补上柔和的马卡龙渐变背景、圆角白底卡片和珊瑚色边框；
-3. 加入稀有度徽章、编号缎带和中文名称；
-4. 输出 800×800 展示图与 400×400 缩略图。
+3. 加入英文稀有度徽章、编号缎带和英文名称；
+4. 输出 800×800 展示图与 400×400 缩略图；
+5. 52 件藏品已全部真实铸造到 Onyx 测试网。
 
 原始图片未被修改。重新生成命令：
 
 ```bash
-python scripts/prepare_assets.py
+python scripts/prepare_assets_premium.py
 ```
 
 ---
@@ -74,7 +76,9 @@ clawbay/
 │   ├── app.js
 │   └── assets/lobsters/      # 龙虾卡片图、缩略图、meta.json / meta.js
 ├── scripts/
-│   ├── prepare_assets.py     # 素材批处理
+│   ├── prepare_assets_premium.py  # 52 张英文素材批处理
+│   ├── mint_all.py           # 批量铸造清单
+│   ├── mint_list.json        # 52 件藏品元数据
 │   ├── deploy.sh             # 部署与查询命令
 │   └── record_demo.js        # 演示视频录制
 ├── docs/
@@ -121,6 +125,7 @@ gnokey query vm/qpkgmeta_json -data "gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hg
 - 高度：`1665837`
 - 交易哈希：`W3tOC4iEYmq1m1nfvtPActEeqquWF0hgdYkH0rymZ4g=`
 - 真实购买交易：`v4RVxEi2J6fhlPRIaZuIJwZ0orANoHYDZ4xfl9sgzaQ=`
+- 52 件英文龙虾藏品已全部铸造，链上总供应量 `58`（含 6 件初始藏品）；批量铸造命令：`python scripts/mint_all.py 0 52`
 
 ---
 

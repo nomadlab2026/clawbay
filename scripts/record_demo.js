@@ -18,7 +18,7 @@ const VIDEO_DIR = path.join(OUT, "_video");
   });
   const page = await context.newPage();
 
-  await page.goto("http://127.0.0.1:8765/", { waitUntil: "networkidle" });
+  await page.goto("http://127.0.0.1:8766/", { waitUntil: "networkidle" });
   await page.waitForTimeout(2500);
 
   // Browse the live market.
@@ -42,8 +42,8 @@ const VIDEO_DIR = path.join(OUT, "_video");
     path.join(ROOT, "web", "assets", "lobsters", "L009.jpg")
   );
   await page.waitForTimeout(1000);
-  await page.locator("#mintName").fill("熔岩钳王·现场铸造");
-  await page.locator("#mintDesc").fill("来自龙虾帝国的传说级藏品，由演示视频现场铸造。");
+  await page.locator("#mintName").fill("Coral Rookie");
+  await page.locator("#mintDesc").fill("A new lobster recruit minted live in the demo.");
   await page.locator("#mintPrice").fill("0.8");
   await page.waitForTimeout(600);
   await page.locator("#mintSubmit").click();
