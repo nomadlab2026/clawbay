@@ -252,7 +252,7 @@
     }
   }
 
-  const WALLET_ICON = '<img src="assets/adena-icon.png" alt="" class="wallet-icon" /> ';
+  const WALLET_ICON = '<img src="assets/adena-icon.svg" alt="" class="wallet-icon" /> ';
   function updateWalletUI() {
     const btn = $("#walletBtn");
     if (state.account && state.account.address) {
