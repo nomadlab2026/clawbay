@@ -18,7 +18,7 @@ Anyone can upload an image to mint an NFT, browse the featured Lobster Empire co
 | Live deployment | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2 |
 | On-chain path | `gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2` |
 | Network | Onyx testnet, chain id `onyx-1` |
-| Demo video | [`docs/clawbay-demo.mp4`](docs/clawbay-demo.mp4) |
+| Demo video | [local file](docs/clawbay-demo.mp4) · [public link](https://nomadlab.site/market/clawbay-demo.mp4) |
 | Submission notes | [`docs/DORAHACKS_SUBMISSION.md`](docs/DORAHACKS_SUBMISSION.md) |
 | Homepage integration | Live at `https://nomadlab.site/market/`; linked from the homepage's Blockchain eco card, NFT project card, Blockchain module and footer |
 
@@ -98,6 +98,8 @@ clawbay/
 │   ├── list_all_721.py       # Batch-listing script (first GRC721 realm)
 │   ├── mint_all_721v2.py     # Batch-minting script (active v2 realm)
 │   ├── list_all_721v2.py     # Batch-listing script (active v2 realm)
+│   ├── reprice_721v2.py      # Batch-reprice script (active v2 realm)
+│   ├── reprice_by_rarity.py  # Rarity-tier pricing script (active v2 realm)
 │   ├── mint_list.json        # Metadata for the 52 items
 │   ├── deploy.sh             # Deployment and query commands
 │   └── record_demo.js        # Demo video recorder
@@ -144,7 +146,7 @@ Current deployment info:
 
 - Active GRC721 v2 realm deployment height: `1669734`, tx `ot37RITPEPBIvo08rzvs6zLrxmAjrv7mdywTJGA60kw=`
 - All 52 English lobster items are minted at IDs `1`–`52`; `TotalSupply()` returns `52`. Batch-mint command: `python scripts/mint_all_721v2.py 0 52`
-- All 52 items are listed at 1.5 GNOT each (`python scripts/list_all_721v2.py 1500000`). NFT #1 was transferred to a test wallet at tx `vBfLRO/p4eGiDMg2kWd8GkRGDw3cEqWE1OL/p7EhVQw=`.
+- 50 deployer-owned items are priced by rarity: Legendary 150 GNOT, Epic 100, Rare 60, Common 30 (`python scripts/reprice_by_rarity.py`). Two items held by a test wallet are unchanged (one unlisted, one at 10 GNOT). NFT #1 was transferred to a test wallet at tx `vBfLRO/p4eGiDMg2kWd8GkRGDw3cEqWE1OL/p7EhVQw=`.
 - **TokenURI uses a publicly hosted image URL** (`https://clawbay-market.app.workbuddy.host/assets/lobsters/L00N.jpg?sharecode=N7JC5AOXR5`), so Adena renders the artwork in the wallet NFT tab. Earlier realms had a `nomadlab.site` URI that was not yet deployed, which showed a grey placeholder.
 - The realm emits standard `NewToken` / `Transfer` events from `gno.land/p/nt/grc721/v0`; transfers are confirmed in the Onyx GraphQL indexer, which is how Adena discovers wallet NFTs.
 - Frontend seed IDs are aligned with the on-chain IDs (`1`–`52`), so purchases from a local `file://` preview also target the correct on-chain item. Listed items show a "Buy now" button.
@@ -165,7 +167,7 @@ The market is deployed at https://nomadlab.site/market/ as a subpage of nomadlab
 
 ## 🔐 Security notes
 
-- The repository contains **no** mnemonic phrases, private keys or keyring files; `.gitignore` excludes temporary directories.
+- The repository contains **no** mnemonic phrases, private keys, keyring files or hardcoded keyring passwords; `.gitignore` excludes temporary directories. Batch scripts read the keyring password from the `GNOKEY_PASSWORD` environment variable at runtime.
 - `Buy` uses `unsafe.OriginSend()` and requires `cur.Previous().IsUserCall()` to prevent cross-contract calls from faking payments.
 - The frontend checks that the wallet chain id is `onyx-1` before signing.
 - Testnet GNOT has no real value; never use a mainnet wallet mnemonic for testing.

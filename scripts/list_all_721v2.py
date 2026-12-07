@@ -21,7 +21,8 @@ PKG = "gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2"
 DEPLOYER = "g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e"
 RPC = "https://rpc.onyx.testnets.gno.land:443"
 KEYRING = str(ROOT.parent / ".tmp_keyring")
-PASSWORD = b"clawbay2026\r\n"
+import os
+PASSWORD = (os.environ.get("GNOKEY_PASSWORD", "") + "\r\n").encode()
 
 
 def qeval(expr):

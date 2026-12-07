@@ -17,7 +17,7 @@
 | Public repository | `<把本地 clawbay 仓库推送到 GitHub 后粘贴链接>` |
 | Deployment link | https://nomadlab.site/market/ |
 | On-chain realm | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2 |
-| Demo video | `<上传 docs/clawbay-demo.mp4 到 YouTube 后粘贴链接>` |
+| Demo video | https://nomadlab.site/market/clawbay-demo.mp4 |
 | README | [仓库根目录 README.md](../README.md) |
 
 > ⚠️ 项目名称不要带 "Gno" 前缀或官方误导性品牌，ClawBay 符合规则。
@@ -51,7 +51,7 @@ The marketplace logic is written in Gno and deployed on Onyx testnet. The fronte
 
 - Active GRC721 v2 realm deployment height: `1669734`, tx `ot37RITPEPBIvo08rzvs6zLrxmAjrv7mdywTJGA60kw=`.
 - 52 English lobster NFTs minted on-chain at IDs `1`–`52`; `TotalSupply()` returns `52`.
-- All 52 NFTs are listed at 1.5 GNOT each (`python scripts/list_all_721v2.py 1500000`).
+- 50 deployer-owned NFTs are priced by rarity — Legendary 150 GNOT (5), Epic 100 (24), Rare 60 (13), Common 30 (8) — via `python scripts/reprice_by_rarity.py`; the other two are held by a test wallet and unchanged (one unlisted, one at 10 GNOT).
 - NFT #1 (Coral Sentinel) was transferred to a test wallet at tx `vBfLRO/p4eGiDMg2kWd8GkRGDw3cEqWE1OL/p7EhVQw=`; `OwnerOfString("1")` returns the wallet address.
 - Standard `NewToken` / `Transfer` events from `gno.land/p/nt/grc721/v0` are confirmed by the Onyx GraphQL indexer — this is how Adena discovers wallet NFTs.
 - TokenURI now points to a publicly hosted image URL, so Adena renders the NFT artwork instead of a grey placeholder. Earlier realms (`.../clawbay`, `.../clawbay721`) remain live as technical references.
@@ -70,40 +70,39 @@ Connect the Lobster Empire NFTs to the upcoming game as inventory assets, onboar
 | 公开代码仓库 | ⬜ | 推送 `clawbay/` 到 GitHub 后填写 |
 | 真实 Gno 组件（realm / package） | ✅ | `contract721v2/clawbay721.gno`（标准 GRC721，公开图片 URL） |
 | README 说明项目与使用方式 | ✅ | `README.md` |
-| 演示视频 | ✅ 文件 / ⬜ 公网链接 | `docs/clawbay-demo.mp4`，上传后填 YouTube 链接 |
+| 演示视频 | ✅ 文件 + 公网链接 | https://nomadlab.site/market/clawbay-demo.mp4 |
 | 简短项目描述 | ✅ | 上文 Short description |
 | 项目名不含 "Gno" 前缀 | ✅ | ClawBay |
 
 ---
 
-## 5. 发布公开仓库与视频（需本人 GitHub / YouTube 账号）
+## 5. 发布公开仓库
+
+仓库已由维护者推送到 GitHub；把仓库地址填入第 1 节的 `Public repository` 字段。
 
 ```bash
-# 在 GitHub 网页端新建空仓库 clawbay（不要勾选 README / .gitignore / License），然后：
-cd clawbay
-git remote add origin https://github.com/<你的用户名>/clawbay.git
+# 如需重新推送：
+git remote -v
 git branch -M main
 git push -u origin main
 ```
 
-把命令输出的仓库地址填入第 1 节的 `Public repository` 字段。
-
-视频：把 `docs/clawbay-demo.mp4` 上传到 YouTube（可设为不公开列表），把视频链接填入 `Demo video` 字段。
+视频已托管在 https://nomadlab.site/market/clawbay-demo.mp4 ，无需 YouTube 即可预览。若 DoraHacks 表单只接受 YouTube，可自行把 `docs/clawbay-demo.mp4` 上传为不公开视频并替换链接。
 
 ---
 
 ## 6. 演示视频说明
 
-文件：`docs/clawbay-demo.mp4`（约 2.1 MB，1280×800，H.264）
+文件：`docs/clawbay-demo.mp4`（约 1.8 MB，1280×800，H.264）；公网链接：https://nomadlab.site/market/clawbay-demo.mp4
 
 视频依次展示：
-1. 首页与链上实时统计（52 件英文龙虾藏品、1 次真实成交）；
-2. 海湾集市筛选与藏品详情弹窗；
+1. 首页与链上实时统计（52 件英文龙虾藏品、链上实时价格）；
+2. 海湾集市筛选与藏品详情弹窗（含 Legendary 150 / Epic 100 / Rare 60 / Common 30 GNOT 的稀有度定价）；
 3. 创作工坊上传图片、填写信息并铸造演示 NFT；
 4. 新藏品出现在市场并可查看详情；
 5. 关于页面与链上合约链接。
 
-上传 YouTube 后在 DoraHacks 表单粘贴链接即可获得预览。
+把公网链接粘贴到 DoraHacks 表单的 Demo video 字段即可预览。
 
 ---
 

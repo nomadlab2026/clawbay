@@ -10,7 +10,7 @@
     "rarity": "Epic",
     "attributes": "Role:Guard;Power:9;Luck:4",
     "role": "Guard",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -24,7 +24,7 @@
     "rarity": "Rare",
     "attributes": "Role:Explorer;Power:3;Luck:6",
     "role": "Explorer",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -38,7 +38,7 @@
     "rarity": "Epic",
     "attributes": "Role:Keeper;Power:9;Luck:6",
     "role": "Keeper",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -52,7 +52,7 @@
     "rarity": "Common",
     "attributes": "Role:Guardian;Power:10;Luck:8",
     "role": "Guardian",
-    "price": 1500000,
+    "price": 30000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -66,7 +66,7 @@
     "rarity": "Epic",
     "attributes": "Role:Warrior;Power:9;Luck:4",
     "role": "Warrior",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -80,7 +80,7 @@
     "rarity": "Legendary",
     "attributes": "Role:Knight;Power:10;Luck:9",
     "role": "Knight",
-    "price": 1500000,
+    "price": 150000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -94,7 +94,7 @@
     "rarity": "Epic",
     "attributes": "Role:Mage;Power:8;Luck:3",
     "role": "Mage",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -108,7 +108,7 @@
     "rarity": "Rare",
     "attributes": "Role:Courier;Power:3;Luck:5",
     "role": "Courier",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -122,7 +122,7 @@
     "rarity": "Epic",
     "attributes": "Role:Royalty;Power:10;Luck:8",
     "role": "Royalty",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -136,7 +136,7 @@
     "rarity": "Common",
     "attributes": "Role:Warden;Power:5;Luck:3",
     "role": "Warden",
-    "price": 1500000,
+    "price": 30000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -150,7 +150,7 @@
     "rarity": "Epic",
     "attributes": "Role:Builder;Power:6;Luck:4",
     "role": "Builder",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -164,7 +164,7 @@
     "rarity": "Legendary",
     "attributes": "Role:Monarch;Power:8;Luck:7",
     "role": "Monarch",
-    "price": 1500000,
+    "price": 150000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -178,7 +178,7 @@
     "rarity": "Epic",
     "attributes": "Role:Alchemist;Power:8;Luck:5",
     "role": "Alchemist",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -192,7 +192,7 @@
     "rarity": "Rare",
     "attributes": "Role:Fighter;Power:10;Luck:7",
     "role": "Fighter",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -206,7 +206,7 @@
     "rarity": "Epic",
     "attributes": "Role:Explorer;Power:3;Luck:6",
     "role": "Explorer",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -220,7 +220,7 @@
     "rarity": "Common",
     "attributes": "Role:Machine;Power:4;Luck:7",
     "role": "Machine",
-    "price": 1500000,
+    "price": 30000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -234,7 +234,7 @@
     "rarity": "Epic",
     "attributes": "Role:Astronaut;Power:8;Luck:9",
     "role": "Astronaut",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -248,7 +248,7 @@
     "rarity": "Rare",
     "attributes": "Role:Florist;Power:10;Luck:9",
     "role": "Florist",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -262,7 +262,7 @@
     "rarity": "Epic",
     "attributes": "Role:Pirate;Power:9;Luck:9",
     "role": "Pirate",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -276,7 +276,7 @@
     "rarity": "Rare",
     "attributes": "Role:Barista;Power:3;Luck:8",
     "role": "Barista",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -290,7 +290,7 @@
     "rarity": "Epic",
     "attributes": "Role:Scholar;Power:4;Luck:3",
     "role": "Scholar",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -304,7 +304,7 @@
     "rarity": "Common",
     "attributes": "Role:Surfer;Power:5;Luck:6",
     "role": "Surfer",
-    "price": 1500000,
+    "price": 30000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -318,7 +318,7 @@
     "rarity": "Legendary",
     "attributes": "Role:Host;Power:5;Luck:9",
     "role": "Host",
-    "price": 1500000,
+    "price": 150000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -332,7 +332,7 @@
     "rarity": "Rare",
     "attributes": "Role:Miner;Power:10;Luck:10",
     "role": "Miner",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -346,7 +346,7 @@
     "rarity": "Epic",
     "attributes": "Role:Fighter;Power:3;Luck:10",
     "role": "Fighter",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -360,7 +360,7 @@
     "rarity": "Rare",
     "attributes": "Role:Guard;Power:6;Luck:3",
     "role": "Guard",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -374,7 +374,7 @@
     "rarity": "Epic",
     "attributes": "Role:Detective;Power:3;Luck:10",
     "role": "Detective",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -388,7 +388,7 @@
     "rarity": "Common",
     "attributes": "Role:Hunter;Power:3;Luck:4",
     "role": "Hunter",
-    "price": 1500000,
+    "price": 30000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -402,7 +402,7 @@
     "rarity": "Epic",
     "attributes": "Role:Fisher;Power:10;Luck:9",
     "role": "Fisher",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -416,7 +416,7 @@
     "rarity": "Rare",
     "attributes": "Role:Sailor;Power:7;Luck:5",
     "role": "Sailor",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -430,7 +430,7 @@
     "rarity": "Epic",
     "attributes": "Role:Advisor;Power:3;Luck:9",
     "role": "Advisor",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -444,7 +444,7 @@
     "rarity": "Rare",
     "attributes": "Role:Collector;Power:3;Luck:3",
     "role": "Collector",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -458,7 +458,7 @@
     "rarity": "Epic",
     "attributes": "Role:Runner;Power:9;Luck:9",
     "role": "Runner",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -472,7 +472,7 @@
     "rarity": "Common",
     "attributes": "Role:Bard;Power:6;Luck:7",
     "role": "Bard",
-    "price": 1500000,
+    "price": 30000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -486,7 +486,7 @@
     "rarity": "Epic",
     "attributes": "Role:Diver;Power:3;Luck:4",
     "role": "Diver",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -500,7 +500,7 @@
     "rarity": "Rare",
     "attributes": "Role:Smith;Power:10;Luck:5",
     "role": "Smith",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -514,7 +514,7 @@
     "rarity": "Epic",
     "attributes": "Role:Guard;Power:9;Luck:4",
     "role": "Guard",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -528,7 +528,7 @@
     "rarity": "Rare",
     "attributes": "Role:Sailor;Power:4;Luck:10",
     "role": "Sailor",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -542,7 +542,7 @@
     "rarity": "Epic",
     "attributes": "Role:Healer;Power:4;Luck:4",
     "role": "Healer",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -556,7 +556,7 @@
     "rarity": "Common",
     "attributes": "Role:Keeper;Power:5;Luck:6",
     "role": "Keeper",
-    "price": 1500000,
+    "price": 30000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -570,7 +570,7 @@
     "rarity": "Epic",
     "attributes": "Role:Navigator;Power:7;Luck:5",
     "role": "Navigator",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -584,7 +584,7 @@
     "rarity": "Legendary",
     "attributes": "Role:Farmer;Power:10;Luck:5",
     "role": "Farmer",
-    "price": 1500000,
+    "price": 150000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -598,7 +598,7 @@
     "rarity": "Epic",
     "attributes": "Role:Rider;Power:6;Luck:5",
     "role": "Rider",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -612,7 +612,7 @@
     "rarity": "Rare",
     "attributes": "Role:Matchmaker;Power:8;Luck:8",
     "role": "Matchmaker",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -626,7 +626,7 @@
     "rarity": "Epic",
     "attributes": "Role:Knight;Power:6;Luck:8",
     "role": "Knight",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -640,7 +640,7 @@
     "rarity": "Common",
     "attributes": "Role:Scout;Power:3;Luck:9",
     "role": "Scout",
-    "price": 1500000,
+    "price": 30000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -654,7 +654,7 @@
     "rarity": "Epic",
     "attributes": "Role:Master;Power:10;Luck:10",
     "role": "Master",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -668,7 +668,7 @@
     "rarity": "Rare",
     "attributes": "Role:Smith;Power:4;Luck:7",
     "role": "Smith",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -682,7 +682,7 @@
     "rarity": "Epic",
     "attributes": "Role:Guide;Power:7;Luck:7",
     "role": "Guide",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -696,7 +696,7 @@
     "rarity": "Rare",
     "attributes": "Role:Caller;Power:10;Luck:3",
     "role": "Caller",
-    "price": 1500000,
+    "price": 60000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -710,7 +710,7 @@
     "rarity": "Epic",
     "attributes": "Role:Diver;Power:8;Luck:9",
     "role": "Diver",
-    "price": 1500000,
+    "price": 100000000,
     "creator": "ClawBay Studio"
   },
   {
@@ -724,7 +724,7 @@
     "rarity": "Legendary",
     "attributes": "Role:Sovereign;Power:3;Luck:4",
     "role": "Sovereign",
-    "price": 1500000,
+    "price": 150000000,
     "creator": "ClawBay Studio"
   }
 ]
