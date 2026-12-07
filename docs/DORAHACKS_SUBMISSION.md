@@ -93,14 +93,17 @@ git push -u origin main
 
 ## 6. 演示视频说明
 
-文件：`docs/clawbay-demo.mp4`（约 1.8 MB，1280×800，H.264）；公网链接：https://nomadlab.site/market/clawbay-demo.mp4
+文件：`docs/clawbay-demo.mp4`（约 2.9 MB，33 秒，1280×800，H.264）；公网链接：https://nomadlab.site/market/clawbay-demo.mp4
 
-视频依次展示：
-1. 首页与链上实时统计（52 件英文龙虾藏品、链上实时价格）；
-2. 海湾集市筛选与藏品详情弹窗（含 Legendary 150 / Epic 100 / Rare 60 / Common 30 GNOT 的稀有度定价）；
-3. 创作工坊上传图片、填写信息并铸造演示 NFT；
-4. 新藏品出现在市场并可查看详情；
-5. 关于页面与链上合约链接。
+视频以金属质感中文字幕依次展示完整用户流程：
+1. 页面预览：首页、实时链上统计（52 件藏品、真实稀有度定价 Legendary 150 / Epic 100 / Rare 60 / Common 30 GNOT）与市场卡片；
+2. 连接 Adena 钱包：头部按钮显示已连接地址；
+3. 购买 NFT：在集市点击 Buy now 完成购买；
+4. 购买成功：切换到 My Items 查看刚入手的藏品；
+5. 创建藏品：在创作工坊上传图片、填写信息并铸造新 NFT；
+6. 卖出产品：打开自己的藏品设置挂单价格并上架成功。
+
+说明：录制环境无法加载浏览器钱包扩展，视频中的钱包连接与交易确认由注入的 mock Adena 完成，用于展示真实前端 UX；市场数据、藏品图片、稀有度价格与统计数字均来自 Onyx 测试网的实时查询。真实链上交易能力由部署的 Gno realm 与 README 中的交易哈希证明。
 
 把公网链接粘贴到 DoraHacks 表单的 Demo video 字段即可预览。
 

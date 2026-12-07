@@ -103,7 +103,8 @@ clawbay/
 │   ├── reprice_by_rarity.py  # Rarity-tier pricing script (active v2 realm)
 │   ├── mint_list.json        # Metadata for the 52 items
 │   ├── deploy.sh             # Deployment and query commands
-│   └── record_demo.js        # Demo video recorder
+│   ├── record_demo.js        # Early demo video recorder
+│   └── record_demo_v2.js     # Full UX walkthrough recorder (metallic subtitles)
 ├── docs/
 │   ├── clawbay-demo.mp4      # Hackathon demo video
 │   ├── DORAHACKS_SUBMISSION.md
