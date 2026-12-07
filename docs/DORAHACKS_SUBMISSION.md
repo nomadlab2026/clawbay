@@ -93,9 +93,9 @@ git push -u origin main
 
 ## 6. 演示视频说明
 
-文件：`docs/clawbay-demo.mp4`（约 2.9 MB，33 秒，1280×800，H.264）；公网链接：https://nomadlab.site/market/clawbay-demo.mp4
+文件：`docs/clawbay-demo.mp4`（约 2.0 MB，25 秒，1280×800，H.264）；公网链接：https://nomadlab.site/market/clawbay-demo.mp4
 
-视频以金属质感中文字幕依次展示完整用户流程：
+视频以金属质感英文字幕依次展示完整用户流程：
 1. 页面预览：首页、实时链上统计（52 件藏品、真实稀有度定价 Legendary 150 / Epic 100 / Rare 60 / Common 30 GNOT）与市场卡片；
 2. 连接 Adena 钱包：头部按钮显示已连接地址；
 3. 购买 NFT：在集市点击 Buy now 完成购买；

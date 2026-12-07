@@ -10,16 +10,24 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "docs");
 const VIDEO_DIR = path.join(OUT, "_video");
+const URL = "http://127.0.0.1:8766/";
 const BUYER = "g1rkauqxnulyry8h4p7epqmxr3a744gg4hchhvz2";
 const SELLER = "g1h4egmgackks5vuyshdshgtvw34md6pntqf08uk";
 
 async function waitForImages(page) {
-  // Force eager loading (cards use loading="lazy"), then give the browser a
-  // short, bounded window to fetch them. Never block the recording for long.
+  // Cards use loading="lazy". Force eager loading and re-assign src so every
+  // image request is actually started, then block until all are decoded.
   await page.evaluate(() => {
-    document.querySelectorAll(".nft-card img").forEach((i) => { i.loading = "eager"; });
+    document.querySelectorAll(".nft-card img").forEach((i) => {
+      i.loading = "eager";
+      const s = i.currentSrc || i.src;
+      if (s) i.src = s;
+    });
   });
-  await page.waitForTimeout(2500);
+  await page.waitForFunction(() => {
+    const imgs = Array.from(document.querySelectorAll(".nft-card img"));
+    return imgs.length > 0 && imgs.every((i) => i.complete && i.naturalWidth > 0);
+  }, null, { timeout: 120000 });
 }
 
 async function subtitle(page, text) {
@@ -77,12 +85,27 @@ async function subtitle(page, text) {
     }
   }, { buyer: BUYER, seller: SELLER });
 
+  // Warm up the browser cache with a throwaway page BEFORE the recorded page
+  // exists, so no card image can appear blank during the walkthrough.
+  const warm = await context.newPage();
+  await warm.goto(URL, { waitUntil: "domcontentloaded", timeout: 60000 });
+  await warm.waitForSelector("#grid .nft-card", { timeout: 60000 });
+  await waitForImages(warm);
+  await warm.locator('.nav-link[data-view="mine"]').click();
+  await warm.waitForSelector("#mineGrid .nft-card", { timeout: 30000 });
+  await waitForImages(warm);
+  const warmVideo = warm.video();
+  await warm.close();
+  try { fs.unlinkSync(await warmVideo.path()); } catch (_) {}
+
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:8766/", { waitUntil: "domcontentloaded", timeout: 60000 });
-  await page.waitForTimeout(2500);
+  await page.goto(URL, { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.waitForSelector("#grid .nft-card", { timeout: 60000 });
+  // Start the walkthrough only after every visible image is fully decoded.
+  await waitForImages(page);
 
   // 1. Page preview with live chain prices.
-  await subtitle(page, "① 页面预览 · 实时链上价格");
+  await subtitle(page, "1/7  Live Market Preview");
   await page.waitForTimeout(800);
   await page.locator("#market-grid").scrollIntoViewIfNeeded();
   await waitForImages(page);
@@ -93,17 +116,17 @@ async function subtitle(page, text) {
   await page.waitForTimeout(600);
 
   // 2. Connect wallet.
-  await subtitle(page, "② 连接 Adena 钱包");
+  await subtitle(page, "2/7  Connect Adena Wallet");
   await page.locator("#walletBtn").click();
   await page.waitForTimeout(1800);
 
   // 3. Buy an NFT (demo listing with live marketplace UX).
-  await subtitle(page, "③ 购买 NFT · 40 GNOT");
+  await subtitle(page, "3/7  Buy an NFT - 40 GNOT");
   await page.locator('#grid .buy-btn[data-buy="D-DEMO1"]').click();
   await page.waitForTimeout(1900);
 
   // 4. View the purchased item in My Items.
-  await subtitle(page, "④ 购买成功 · 查看我的收藏品");
+  await subtitle(page, "4/7  Purchased - View My Items");
   await page.locator('.nav-link[data-view="mine"]').click();
   await page.waitForTimeout(900);
   await waitForImages(page);
@@ -113,7 +136,7 @@ async function subtitle(page, text) {
   await page.waitForTimeout(500);
 
   // 5. Mint a collectible.
-  await subtitle(page, "⑤ 创建藏品 · 上传图片并铸造");
+  await subtitle(page, "5/7  Mint a New Collectible");
   await page.locator('.nav-link[data-view="create"]').click();
   await page.waitForTimeout(1000);
   await page.locator("#fileInput").setInputFiles(path.join(ROOT, "web", "assets", "lobsters", "L009.jpg"));
@@ -126,7 +149,7 @@ async function subtitle(page, text) {
   await page.waitForTimeout(1800);
 
   // 6. List the new item for sale.
-  await subtitle(page, "⑥ 卖出藏品 · 设置挂单价格");
+  await subtitle(page, "6/7  List for Sale - Set Your Price");
   await page.locator('.nav-link[data-view="mine"]').click();
   await page.waitForTimeout(900);
   await waitForImages(page);
@@ -138,7 +161,7 @@ async function subtitle(page, text) {
   await page.waitForTimeout(1800);
 
   // 7. Closing subtitle.
-  await subtitle(page, "ClawBay · 在 Gno.land 上轻松创作与交易");
+  await subtitle(page, "ClawBay - Create & Trade on Gno.land");
   await page.waitForTimeout(2600);
 
   const video = page.video();

@@ -98,6 +98,12 @@
 
   function resolveImage(uri) {
     if (!uri) return "assets/lobsters/L001_thumb.jpg";
+    // On-chain tokens store an absolute URL on the old preview host
+    // (clawbay-market.app.workbuddy.host). That host is not reachable from
+    // every browser, so always serve the artwork from this site's own copies.
+    // Match just the "assets/lobsters/Lxxx.jpg" part and drop any query string.
+    var m = String(uri).match(/(assets\/lobsters\/[A-Za-z0-9_]+\.(?:jpg|jpeg|png|webp))/i);
+    if (m) return m[1];
     if (uri.indexOf("https://nomadlab.site/market/") === 0) return uri.slice("https://nomadlab.site/market/".length);
     if (uri.indexOf("http://nomadlab.site/market/") === 0) return uri.slice("http://nomadlab.site/market/".length);
     return uri;
