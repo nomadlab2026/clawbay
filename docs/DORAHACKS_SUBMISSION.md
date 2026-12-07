@@ -14,7 +14,7 @@
 | Logo | `web/assets/lobsters/L001_thumb.jpg`（英文藏品 Coral Sentinel） |
 | One-line description | An open, cute NFT marketplace for games, creators and communities, live on Gno.land testnet. |
 | Tags | `Crypto / Web3`, `GameFi`, `NFT`, `Gno.land` |
-| Public repository | `<把本地 clawbay 仓库推送到 GitHub 后粘贴链接>` |
+| Public repository | https://github.com/nomadlab2026/clawbay |
 | Deployment link | https://nomadlab.site/market/ |
 | On-chain realm | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2 |
 | Demo video | https://nomadlab.site/market/clawbay-demo.mp4 |
@@ -67,7 +67,7 @@ Connect the Lobster Empire NFTs to the upcoming game as inventory assets, onboar
 | 赛事要求 | 状态 | 位置 |
 | --- | --- | --- |
 | Gno.land 测试网可用部署 + 链接 | ✅ | 部署链接见上 |
-| 公开代码仓库 | ⬜ | 推送 `clawbay/` 到 GitHub 后填写 |
+| 公开代码仓库 | ✅ | https://github.com/nomadlab2026/clawbay |
 | 真实 Gno 组件（realm / package） | ✅ | `contract721v2/clawbay721.gno`（标准 GRC721，公开图片 URL） |
 | README 说明项目与使用方式 | ✅ | `README.md` |
 | 演示视频 | ✅ 文件 + 公网链接 | https://nomadlab.site/market/clawbay-demo.mp4 |
@@ -76,9 +76,9 @@ Connect the Lobster Empire NFTs to the upcoming game as inventory assets, onboar
 
 ---
 
-## 5. 发布公开仓库
+## 5. 公开仓库
 
-仓库已由维护者推送到 GitHub；把仓库地址填入第 1 节的 `Public repository` 字段。
+仓库地址：https://github.com/nomadlab2026/clawbay （公开，main 分支）。
 
 ```bash
 # 如需重新推送：

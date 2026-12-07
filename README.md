@@ -14,6 +14,7 @@ Anyone can upload an image to mint an NFT, browse the featured Lobster Empire co
 | --- | --- |
 | Hackathon | [Gnome Tavern Hackathon \| Gno.land (DoraHacks)](https://dorahacks.io/hackathon/gnome-tavern/build) |
 | Track | Default Track |
+| Public repository | https://github.com/nomadlab2026/clawbay |
 | Marketplace app | https://nomadlab.site/market/ (live subpage) |
 | Live deployment | https://onyx.testnets.gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2 |
 | On-chain path | `gno.land/r/g1mm2hly28c4hej6trj9xcum2jqju8hgw5as5p7e/clawbay721v2` |
