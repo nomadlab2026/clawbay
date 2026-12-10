@@ -54,7 +54,7 @@ The marketplace logic is written in Gno and deployed on Onyx testnet. The fronte
 - 50 deployer-owned NFTs are priced by rarity — Legendary 150 GNOT (5), Epic 100 (24), Rare 60 (13), Common 30 (8) — via `python scripts/reprice_by_rarity.py`; the other two are held by a test wallet and unchanged (one unlisted, one at 10 GNOT).
 - NFT #1 (Coral Sentinel) was transferred to a test wallet at tx `vBfLRO/p4eGiDMg2kWd8GkRGDw3cEqWE1OL/p7EhVQw=`; `OwnerOfString("1")` returns the wallet address.
 - Standard `NewToken` / `Transfer` events from `gno.land/p/nt/grc721/v0` are confirmed by the Onyx GraphQL indexer — this is how Adena discovers wallet NFTs.
-- TokenURI now points to a publicly hosted image URL, so Adena renders the NFT artwork instead of a grey placeholder. Earlier realms (`.../clawbay`, `.../clawbay721`) remain live as technical references.
+- TokenURI points to an old preview-host URL that is no longer reachable (HTTP 502), so Adena may show a grey placeholder for these items; the marketplace frontend resolves the same artwork to its own live copies under `https://nomadlab.site/market/assets/lobsters/`. Earlier realms (`.../clawbay`, `.../clawbay721`) remain live as technical references.
 
 ### Roadmap
 
